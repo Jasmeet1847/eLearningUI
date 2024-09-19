@@ -1,0 +1,216 @@
+<app-navbar></app-navbar>
+<body>
+    <div class="container-fluid p-0" id="landingPage" style="position: relative;">
+        <div class="container text-center border border-dark p-3 desktop-only content-box">
+        </div>
+        <div class="d-flex flex-column flex-md-row">
+            <div class="flex-fill position-relative">
+                <a class="btn btn-primary course-navigation-button" [routerLink]="['PublicSpeaking']">Public-Speaking</a>
+                <img class="img-fluid border-thick image-large" src="assets/images/PublicSpeaking.png" alt="Public-Speaking Course">
+            </div>
+            <div class="d-flex flex-column flex-md-row">
+                <div class="flex-fill d-flex align-items-start">
+                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
+                </div>
+                <div class="flex-fill d-flex align-items-start">
+                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
+                </div>
+            </div>
+            <div class="flex-fill position-relative">
+                <a class="btn btn-primary course-navigation-button" [routerLink]="['CrashCourse']">Crash-Course</a>
+                <img class="img-fluid border-thick image-large" src="assets/images/EnglishCrashCourse.png" alt="Shaman Woman">
+            </div>
+        </div>
+        <div class="d-flex flex-column flex-md-row">
+            <div class="flex-fill position-relative">
+                <a class="btn btn-primary course-navigation-button" [routerLink]="['FullStackCourse']">Programming-Courses</a>
+                <img class="img-fluid border-thick image-large" src="assets/images/ProgrammingCourse.png" alt="Shaman Woman">
+            </div>
+            <div class="d-flex flex-column flex-md-row">
+                <div class="flex-fill d-flex align-items-end">
+                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
+                </div>
+                <div class="flex-fill d-flex align-items-end">
+                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
+                </div>
+            </div>
+            <div class="flex-fill position-relative">
+                <a class="btn btn-primary course-navigation-button" [routerLink]="['ScienceCourse']">Science-Course</a>
+                <img class="img-fluid border-thick image-large" src="assets/images/ScienceCourse.png" alt="Shaman Woman">
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid footer-top d-flex align-items-center" style="height: 450px;">
+        <div class="container-fluid footer-top">
+            <div class="content-width align-items-center">
+                <div class="column-content text-center">
+                    <p class="italic-headings">You set the goal. We'll mark the path.</p>
+                </div>
+                <hr class="dark-hr">
+                <div class="column-content">
+                    <p class="paragraph">Career progress isn't always linear. So when your industry evolves or your plans change, edX is the education destination that works as hard as you. Explore thousands of job-relevant online courses that empower you to ramp up, reroute, or start fresh. We'll be with you every step of the way.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="our-teachers container-fluid">
+        <div class="our-teachers-content text-center pt-3">
+          <p class="italic-headings">Our Teacher's</p>
+          <div class="position-relative">
+            <button (click)="prevSet()" class="nav-arrow prev-arrow">‹</button>
+            <div class="our-teachers-images d-flex">
+              <div class="teacher-card" *ngFor="let teacher of visibleTeachers">
+                <div class="teacher-card-info">
+                  <div class="teacher-card-img">
+                    <img [src]="teacher.image" alt="{{teacher.name}}">
+                    <div class="teacher-card-name-role">
+                      <h5>{{teacher.name}}</h5>
+                      <p>{{teacher.role}}</p>
+                    </div>
+                    <div class="teacher-card-overlay">
+                      <h3>{{teacher.name}}</h3>
+                      <p>{{teacher.description}}</p>
+                      <div class="social-icons">
+                        <!-- Add social media icons here -->
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-google-plus"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button (click)="nextSet()" class="nav-arrow next-arrow">›</button>
+          </div>
+        </div>
+    </div>
+    <!-- <div class="footer container-fluid text-center d-flex align-items-center justify-content-center">
+        <div class="footer-content">
+            <ul class="footer-content-menus">
+                <li>Home</li>
+                <li>Home</li>
+                <li>Home</li>
+                <li>Home</li>
+            </ul>
+            <hr class="footer-divider">
+            <div style="color: #3bcff0;">© 2024 Company, Inc</div>
+        </div>
+    </div> -->
+    <div class="testimonials container-fluid">
+      <div class="testimonials-content d-flex justify-content-around align-items-center p-5">
+        <div class="user-approved" style="max-width: 300px;">
+          <img class="img-fluid image-small" src="assets/images/UserApproved.png">
+        </div>
+        <div class="user-reviews">
+          <div class="review">
+            <p>We enrolled our son Liam into the communication skills program to improve his speaking skills. Within just a few weeks, we are already seeing an improvement in him. As parents, we are very satisfied with the PlanetSpark classes.</p>
+            <b>MRS DAISY FETCH<br>MOTHER OF LIAM FETCH<br>UNITED STATES OF AMERICA</b>
+          </div>
+          <div class="review">
+            <p>We enrolled our son Liam into the communication skills program to improve his speaking skills. Within just a few weeks, we are already seeing an improvement in him. As parents, we are very satisfied with the PlanetSpark classes.</p>
+            <b>MRS SHYAAM FETCH<br>MOTHER OF LIAM FETCH<br>UNITED STATES OF AMERICA</b>
+          </div>
+          <div class="review">
+            <p>We enrolled our son Liam into the communication skills program to improve his speaking skills. Within just a few weeks, we are already seeing an improvement in him. As parents, we are very satisfied with the PlanetSpark classes.</p>
+            <b>MRS SNDAR FETCH<br>MOTHER OF LIAM FETCH<br>UNITED STATES OF AMERICA</b>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid">
+
+        <!-- Footer -->
+        <footer
+                class="text-center text-lg-start text-white"
+                style="background-color: #1c2331"
+                >
+          <section
+                   class="d-flex justify-content-between p-4"
+                   style="background-color: #6351ce"
+                   >
+            <div class="me-5">
+              <span>Get connected with us on social networks:</span>
+            </div>
+            <div>
+              <a href="" class="text-white me-4">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="" class="text-white me-4">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="" class="text-white me-4">
+                <i class="fab fa-google"></i>
+              </a>
+              <a href="" class="text-white me-4">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="" class="text-white me-4">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="" class="text-white me-4">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </section>
+          <section class="">
+            <div class="container text-md-start mt-5" style="text-align: left;">
+              <div class="row mt-3">
+                <!-- Grid column -->
+                <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                  <!-- Content -->
+                  <h6 class="text-uppercase fw-bold">Company name</h6>
+                  <hr
+                      class="mb-4 mt-0 d-inline-block mx-auto"
+                      style="width: 60px; background-color: #7c4dff; height: 2px"
+                      />
+                  <p>
+                    Here you can use rows and columns to organize your footer
+                    content. Lorem ipsum dolor sit amet, consectetur adipisicing
+                    elit.
+                  </p>
+                </div>
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                    <!-- Links -->
+                    <h6 class="text-uppercase fw-bold">Submit Query:</h6>
+                    <hr
+                        class="mb-4 mt-0 d-inline-block mx-auto"
+                        style="width: 60px; background-color: #7c4dff; height: 2px"
+                        />
+                    <div class="submit-query d-flex align-items-center">
+                        <textarea placeholder="Enter Query..." rows="2"></textarea>
+                        <a class="btn btn-primary">Submit</a>
+                    </div>
+                  </div>
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                  <!-- Links -->
+                  <h6 class="text-uppercase fw-bold">Contact</h6>
+                  <hr
+                      class="mb-4 mt-0 d-inline-block mx-auto"
+                      style="width: 60px; background-color: #7c4dff; height: 2px"
+                      />
+                  <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p>
+                  <p><i class="fas fa-envelope mr-3"></i> info@example.com</p>
+                  <p><i class="fas fa-phone mr-3"></i> + 01 234 567 88</p>
+                  <p><i class="fas fa-print mr-3"></i> + 01 234 567 89</p>
+                </div>
+                <!-- Grid column -->
+              </div>
+            </div>
+          </section>
+          <div
+               class="text-center p-3"
+               style="background-color: rgba(0, 0, 0, 0.2)"
+               >
+            © 2020 Copyright:
+            <a class="text-white" href="https://mdbootstrap.com/"
+               >MDBootstrap.com</a
+              >
+          </div>
+          <!-- Copyright -->
+        </footer>
+        <!-- Footer -->
+      
+      </div>
+      
+</body>
+

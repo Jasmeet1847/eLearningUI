@@ -1,0 +1,43 @@
+<div class="vertical-navbar" style="min-width: 200px; background-color: #2F4050; height: 100% !important; margin-top: 40px;">
+    <button class="navbar-toggler text-white d-md-none" type="button" data-toggle="collapse" data-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+    </button>
+    <div class="collapse navbar-collapse d-md-block" id="navbarMenu">
+        <ul class="navbar-nav flex-column p-3">
+            <div class="flex-fill logo" style="max-width: 200px;">
+                <img class="img-fluid border-thick image-large" src="assets/images/PublicSpeaking.png" alt="Public-Speaking Course">
+            </div>
+            <li class="nav-item">
+                <a class="nav-link text-white" (click)="toggleDropdown('courses')">Courses<i class="fas fa-angle-down"></i></a>
+                <ul class="dropdown-menu flex-column" [ngClass]="{'show': isCoursesOpen}">
+                    <li><a class="dropdown-item text-white" href="#public-speaking">Public Speaking</a></li>
+                    <li><a class="dropdown-item text-white" href="#coding">Coding</a></li>
+                    <li><a class="dropdown-item text-white" href="#science">Science</a></li>
+                    <li><a class="dropdown-item text-white" href="#business">Business</a></li>
+                    <li><a class="dropdown-item text-white" href="#arts">Arts</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" (click)="toggleDropdown('whyus')">Why Us? <i class="fas fa-angle-down"></i></a>
+                <ul class="dropdown-menu flex-column" [ngClass]="{'show': isWhyUsOpen}">
+                    <li><a class="dropdown-item text-white" href="#articles">1:1 Classes</a></li>
+                    <li><a class="dropdown-item text-white" href="#ebooks">Group Sessions</a></li>
+                    <li><a class="dropdown-item text-white" href="#videos">Recorded Lect.</a></li>
+                    <li><a class="dropdown-item text-white" href="#podcasts">Regular PTM's</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#about">Testimonials</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#blog">Contact Us</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#testimonials">Testimonials</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#faq">FAQ</a>
+            </li>
+        </ul>
+    </div>
+</div>

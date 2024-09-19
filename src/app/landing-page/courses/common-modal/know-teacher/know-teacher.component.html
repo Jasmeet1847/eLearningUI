@@ -1,0 +1,26 @@
+<div class="know-teacher modal fade know-teacher-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="height: 350px;">
+            <div class="modal-header d-flex align-items-center">
+                <h2 class="modal-title" id="myLargeModalLabel">About Teacher</h2>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div *ngIf="teacher" class="modal-body d-flex justify-content-around align-items-center">
+                <div class="teacher-intro">
+                    <img class="img-fluid border-thick image-small" [src]="teacher.introVideo" alt="Teacher image">
+                </div>
+                <div class="about-teacher ml-4">
+                    <div class="teacher-name font-weight-bold">{{ teacher.name }}</div>
+                    <div class="teacher-info-short-description">
+                        <div class="headings-h4">{{ teacher.designation }}</div>
+                        <div class="teacher-bio">
+                            {{ teacher.selfDescription }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

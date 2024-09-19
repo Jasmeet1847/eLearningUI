@@ -1,0 +1,39 @@
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.teacher-intro img {
+    max-width: 250px;
+    height: auto;
+}
+
+.about-teacher {
+    max-width: 60%;
+}
+
+.teacher-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.teacher-info-short-description {
+    margin-top: 0.5rem;
+}
+
+.headings-h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.teacher-bio {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}

@@ -1,0 +1,74 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.custom-button{
+    background-color: #ff7f50;
+    color: white;
+    border-color: white;
+    padding: 5px 10px 5px 10px;
+}
+.course-navigation-button {
+    position: absolute;
+    bottom: 10px;
+    right: 150px;
+    padding: 9px 25px 9px 25px;
+}
+.headings {
+    text-align: center;
+    font-size: 2.5em!important;
+    font-family: "Titillium Web", sans-serif;
+    font-weight: bold!important;
+    line-height: 1.22;
+    margin-bottom: 24px;
+    color: #333; /* A dark color for better readability */
+}
+
+.headings-h4 {
+    font-size: 24px !important;
+    /* font-family: "GT Walsheim Pro", Arial, sans-serif; */
+    font-family: "Titillium Web", sans-serif;
+    font-weight: bold !important;
+    line-height: 1.22;
+    margin-bottom: 20px;
+    color: #555; /* Slightly lighter than main headings */
+}
+
+.headings-above-background
+{
+    font-size: 40px !important;
+    /* font-family: "GT Walsheim Pro", Arial, sans-serif; */
+    font-family: "Titillium Web", sans-serif;
+    font-weight: bold !important;
+    line-height: 1.22;
+    margin-bottom: 20px;
+    color: white;
+}
+.italic-headings
+{
+    font-family: Inter;
+    font-size: 3rem;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 4.25rem;
+}
+
+.paragraph {
+    font-size: 18px;
+    font-family: "GT Walsheim Pro", Arial, sans-serif;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: #666; /* Light gray for a professional look */
+}
+.course-roadmap-steps {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.line {
+    height: 2px;
+    background-color: black;
+    flex-grow: 1;
+    margin: 0 5px; /* Adjust the space on the sides of the line */
+}

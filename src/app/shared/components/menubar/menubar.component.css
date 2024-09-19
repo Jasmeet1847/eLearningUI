@@ -1,0 +1,80 @@
+.vertical-navbar {
+    position: relative;
+}
+
+.navbar-toggler {
+    background-color: transparent;
+    border: none;
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+.navbar-toggler-icon {
+    color: #fff;
+}
+
+/* Dropdown menu styling */
+.vertical-navbar .dropdown-menu {
+    display: none;
+    background-color: #2F4050;
+    border: none;
+}
+
+.vertical-navbar .nav-item:hover .nav-link {
+    background-color: coral;
+}
+
+.vertical-navbar .dropdown-menu .dropdown-item:hover {
+    background-color: coral;
+}
+
+.vertical-navbar .dropdown-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.vertical-navbar .dropdown-menu .dropdown-item {
+    color: white;
+    padding: 3px 7px;
+    position: relative;
+    padding-left: 35px;
+    transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+.vertical-navbar .dropdown-menu .dropdown-item::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    border-radius: 50%;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Responsive adjustments for phones and tablets */
+@media (max-width: 992px) {
+    .vertical-navbar {
+        min-width: 100%;
+        height: auto;
+    }
+    .navbar-toggler {
+        display: block;
+    }
+    .collapse {
+        width: 100%;
+    }
+}
+
+/* Hide the toggle button and collapse functionality on larger screens */
+@media (min-width: 993px) {
+    .navbar-toggler {
+        display: none;
+    }
+    .collapse {
+        display: block !important;
+    }
+}

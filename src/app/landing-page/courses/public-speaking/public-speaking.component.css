@@ -1,0 +1,132 @@
+/* General container styling */
+.container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Responsive flexbox for the main layout */
+.public-speaking {
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .public-speaking {
+        flex-direction: row;
+    }
+}
+
+/* Content section */
+.publicspeaking-content {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+/* Header section */
+.publicspeaking-header {
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .publicspeaking-header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.test-course {
+    margin-top: 20px;
+}
+
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Teacher cards */
+.available-teachers .teacher-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin: 10px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+@media (min-width: 992px) {
+    .available-teachers .teacher-card {
+        flex: 1 1 30%;
+        max-width: 30%;
+    }
+}
+
+.teacher-card:hover {
+    transform: translateY(-10px);
+}
+
+.teacher-image {
+    width: 100%;
+    height: auto;
+}
+
+.card-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.teacher-name {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.teacher-qualification {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #777;
+}
+
+/* Button customization */
+.custom-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.custom-button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 576px) {
+    .available-teachers .teacher-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .teacher-image {
+        width: 100%;
+        height: auto;
+    }
+
+    .custom-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .teacher-name {
+        font-size: 16px;
+    }
+
+    .teacher-qualification {
+        font-size: 12px;
+    }
+}

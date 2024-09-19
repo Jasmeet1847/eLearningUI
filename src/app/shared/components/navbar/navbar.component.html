@@ -1,0 +1,80 @@
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                </ul>
+                <form class="form-inline ml-auto">
+                    <button type="button" class="btn custom-button" data-toggle="modal" data-target="#joinModal">Sign-Up</button>
+                </form>
+            </div>
+        </div>
+</nav>
+<div class="modal" id="joinModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: none; width: 600px;" role="document">
+        <div class="modal-content" style="height: 100%;">
+            <div class="modal-body d-flex p-0">
+                <div class="content-about text-white p-4" style="background-color: rgb(0, 35, 51); flex: 1;">
+                    <h3>Hi, Ready to learn?</h3>
+                    <hr class="border-white">
+                    <p class="mt-2">Explore your creativity with thousands of inspiring classes in design, illustration, photography, and more.</p>
+                </div>
+                <div class="content-login p-4" style="flex: 1;">
+                    <div class="modal-header p-0 border-0">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div *ngIf="isEmailSignUp; else notLoggedIn" class="modal-buttons">
+                        <a class="btn btn-primary social-btn mt-2 w-100"><i class="fab fa-facebook-f"></i> Continue with Facebook</a>
+                        <button class="btn btn-danger social-btn mt-2 w-100"><i class="fab fa-google"></i> Continue with Google</button>
+                        <button class="btn btn-dark social-btn mt-2 w-100"><i class="fab fa-apple"></i> Continue with Apple</button>
+                    </div>
+                    <ng-template #notLoggedIn>
+                        <form [formGroup]="loginUsingEmail">
+                            <div class="form-group row">
+                                <div class="col-sm-10">
+                                    <input type="email" class="form-control" id="inputEmail" formControlName="inputEmail" placeholder="Email"><br>
+                                </div>
+                                <div class="col-sm-10">
+                                    <input type="password" class="form-control" id="inputPassword" formControlName="inputPassword" placeholder="Password">
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="d-flex">
+                                        <select name="codes" id="phoneCodes" class="p-1 mr-1">
+                                            <option value="+91">+91</option>
+                                            <option value="+41">+41</option>
+                                          </select>
+                                        <input type="number" class="form-control" id="inputContact" formControlName="inputContact" name="inputContact" placeholder="Contact">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </ng-template>
+                    
+                    
+                    <hr>
+                    <div *ngIf="isEmailSignUp ;else usingEmail"class="model-footer">
+                        <a (click)="ToggleModal()" class="btn btn-link">Sign Up Using Email</a>
+                        <p class="mt-2">Already a member? <a href="#">Sign In</a></p>
+                    </div>
+                    <ng-template #usingEmail>
+                        <button (click)="LoginUsingEmail()" class="btn btn-primary social-btn mt-2 w-50"><i class="fab fa-apple"></i> Sign-In</button>
+                        <a (click)="ToggleModal()" class="btn btn-link">Back</a>
+                    </ng-template>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
