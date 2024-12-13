@@ -70,7 +70,7 @@
                       <small *ngIf="bookSessionForm.get('inputSessionDate')?.errors?.['required']">Session date is required.</small>
                     </div>
                   </div>
-                  <div class="col-sm-12 mt-2" *ngIf="courseName === 'PublicSpeaking'">
+                  <div class="col-sm-12 mt-2">
                     <div class="d-flex align-items-center">
                         <label style="margin-right: 30px;">Score</label>
                         <input type="number" class="form-control" id="testScore" formControlName="testScore" name="testScore" placeholder="TestScore" readonly>
@@ -103,5 +103,6 @@
         </div>
       </div>
     </div>
-  </div>
+</div>
+
   

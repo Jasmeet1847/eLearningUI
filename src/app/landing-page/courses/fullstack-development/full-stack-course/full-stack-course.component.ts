@@ -14,7 +14,7 @@ export class FullStackCourseComponent implements OnInit {
   teacherDynamicList: AboutTeacher[] = [];
   chosenTeacherName?:string;
   chosenTeacherEmail?:string;
-  subject: string = "CrashCourse";
+  subjectInfo: string = "Programming";
   options: string[] = ['Frontend Development', 'Backend Development', 'FullStack Development', 'Database','Azure Developer'];
 
   // Static teacher list
@@ -58,7 +58,7 @@ export class FullStackCourseComponent implements OnInit {
   }
 
   fetchTeachers(): void {
-    this._service.getTeachersByCourse(this.subject).subscribe({
+    this._service.getTeachersByCourse(this.subjectInfo).subscribe({
       next: (response: AboutTeacher[]) => {
         this.teacherDynamicList = response;  //this will be binded to template once backend is done
       },
@@ -81,9 +81,8 @@ export class FullStackCourseComponent implements OnInit {
     }
   }
 
-  checkModal(teacherName:string,teacherEmail:string): void {
+  checkModal(teacherName:string): void {
     this.chosenTeacherName=teacherName;
-    this.chosenTeacherEmail=teacherEmail;
     if (this.selectedCourseOptions.length === 0) {
       this.alert.showEmptyOptionsToast();
     }

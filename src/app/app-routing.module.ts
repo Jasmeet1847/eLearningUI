@@ -8,14 +8,19 @@ import { ConductTestComponent } from './landing-page/courses/common-modal/conduc
 import { CrashCourseComponent } from './landing-page/courses/crash-course/crash-course.component';
 import { ScienceCourseComponent } from './landing-page/courses/science-course/science-course/science-course.component';
 import { FullStackCourseComponent } from './landing-page/courses/fullstack-development/full-stack-course/full-stack-course.component';
+import { MenubarWhyUsComponent } from './shared/components/menubar-why-us/menubar-why-us.component';
+import { FaqComponent } from './shared/components/faq/faq.component';
 
 const routes: Routes = [
   {path:'',component:LandingPageComponent},
   {path:'PublicSpeaking',component:PublicSpeakingComponent},
-  {path:'PublicSpeaking/StartTest/:age',component:ConductTestComponent},
+  // {path:'PublicSpeaking/StartTest/:age',component:ConductTestComponent},
+  {path:'TakeTest',component:ConductTestComponent},
   {path:'CrashCourse',component:CrashCourseComponent},
   {path:'ScienceCourse',component:ScienceCourseComponent},
   {path:'FullStackCourse',component:FullStackCourseComponent},
+  {path:'WhyUs',component:MenubarWhyUsComponent},
+  {path:'Faq',component:FaqComponent}
 ];
 
 @NgModule({

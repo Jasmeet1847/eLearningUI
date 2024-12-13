@@ -15,16 +15,27 @@ import { KnowTeacherComponent } from './landing-page/courses/common-modal/know-t
 import { HttpClientModule } from '@angular/common/http';
 import { ScienceCourseComponent } from './landing-page/courses/science-course/science-course/science-course.component';
 import { FullStackCourseComponent } from './landing-page/courses/fullstack-development/full-stack-course/full-stack-course.component';
+import { LoadingIndicatorComponent } from './shared/components/loading-indicator/loading-indicator.component';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NgIf, NgTemplateOutlet } from '@angular/common';
+import { AgGridComponent } from './shared/components/ag-grid/ag-grid.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    LoadingIndicatorComponent,
+    AgGridComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule,
-    HttpClientModule 
+    HttpClientModule,
+    NoopAnimationsModule ,
+    MatProgressSpinnerModule,
+    NgIf,
+    NgTemplateOutlet
   ],
   providers: [],
   bootstrap: [AppComponent]

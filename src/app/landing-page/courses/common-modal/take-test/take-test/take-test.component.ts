@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
-import { StudentInfo } from 'src/app/core/interfaces/student-info';
+import { StudentInfo } from 'src/app/core/interfaces/UserDetails ';
 
 @Component({
   selector: 'app-take-test',

@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AuthenticatedResponse, LoginDetails } from 'src/app/core/interfaces/UserDetails ';
+import { UserDetailsService } from 'src/app/core/services/UserDetails.service';
 
 @Component({
   selector: 'app-navbar',
@@ -9,36 +11,37 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class NavbarComponent 
 {
   loginUsingEmail!:FormGroup;
-  constructor(private fb:FormBuilder)
+  isSubmitted:boolean=false;
+  constructor(private fb:FormBuilder, private _service:UserDetailsService)
   {
     
   }
-  isEmailSignUp:boolean=true;
-  ToggleModal():void
+
+  UserSignUp():void
   {
-    console.log("hii");
-    if(this.isEmailSignUp)
+    this.isSubmitted=true;
+    if(this.loginUsingEmail.valid)
     {
-      this.isEmailSignUp=false;
+      const loginDetails:LoginDetails=this.loginUsingEmail.value;
+      this._service.UserLogin(loginDetails).subscribe({
+        next: (response: AuthenticatedResponse) => {
+          const token = response.token;
+          localStorage.setItem("jwt", token); 
+          //this.invalidLogin = false; 
+          //this.router.navigate(["/"]);
+        },
+        error(err:string)
+        {
+          console.log(err);
+        }
+      });
     }
-    else
-    {
-      this.isEmailSignUp=true;
-    }
-
-
-  }
-
-  LoginUsingEmail()
-  {
-    console.log(this.loginUsingEmail.value);
   }
 
   ngOnInit(): void {
-    // Initialize the form in the ngOnInit lifecycle hook
     this.loginUsingEmail = this.fb.group({
-      inputEmail: ['', [Validators.required, Validators.email]],
-      inputPassword: ['', Validators.required]
+      Email: ['', [Validators.required, Validators.email]],
+      Password: ['', Validators.required]
     });
   }
 

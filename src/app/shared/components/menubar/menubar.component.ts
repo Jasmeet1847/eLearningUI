@@ -9,8 +9,11 @@ export class MenubarComponent
 {
   isCoursesOpen = false;
   isWhyUsOpen = false;
+  isMenuBarOpen = true;
+  closedNavbar=false;
 
   toggleDropdown(menu: string) {
+    debugger;
     console.log(menu);
     if (menu === 'courses') {
       this.isCoursesOpen = !this.isCoursesOpen;
@@ -18,6 +21,14 @@ export class MenubarComponent
     } else if (menu === 'whyus') {
       this.isWhyUsOpen = !this.isWhyUsOpen;
     }
+  }
+
+  toggleMenubar()
+  {
+    debugger;
+    this.isMenuBarOpen = !this.isMenuBarOpen;
+    console.log(this.isMenuBarOpen,'from here');
+    this.closedNavbar=this.isMenuBarOpen==false?true:false;
   }
 
 }

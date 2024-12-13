@@ -1,393 +1,234 @@
-.border-thick {
-    border: 5px solid #000;
+body{
+    font-family: Lato, sans-serif !important;
+    letter-spacing: inherit !important;
 }
-.content-container {
+/* --------------Course section styles-------------- */
+.courses
+{
     position: relative;
-    margin-top: 20px;
+    margin-top: 55px;
 }
-.centered-content {
+.courses__infoblock {
+    width: 690px;
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-}
-
-.navbar-custom {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    background-color: rgba(255, 255, 255, 0.8); /* Light shade with transparency */
-    z-index: 1000; /* Ensure navbar is on top */
-}
-.container-fluid.p-0 {
-    margin-top: 56px; /* Adjust if necessary to account for navbar height */
-}
-.container .collapse:not(.show) {
-    display: block; /* or display: flex; or any appropriate display property */
-}
-/* Base styles */
-#landingPage {
-    position: relative;
-}
-
-.container-fluid {
-    padding: 0;
-}
-
-.desktop-only {
-    max-width: 619px;
-    position: absolute;
-    top: 206px;
-    height: 489px;
+    top: 17%;
+    height: 460px;
     left: 50%;
     transform: translateX(-50%);
-    border: 5px solid #000;
+    border:solid;
+    padding: 40px;
+}
+.courses__list
+{
+    display: flex;
+    justify-content: space-between;
+}
+.courses__course {
+    position: relative;
 }
 
-.image-large {
-    max-width: 450px;
+.courses__infoblock2{
+    position: absolute;
+    left: 50%;
+    width: 680px;
+    height: 200px;
+    transform: translateX(-50%);
+    bottom: 0;
+    background-color: #2F4050;
+    padding: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+.infoblock2_teachersinfo
+{
+    padding: 13px 25px;
+    background: #fff;
+}
+.courses__image {
+    min-width: 420px;
+    max-height: 390px;
 }
 
-/* footer code */
-.footer-top {
+/* --------------Test section----------- */
+.test
+{
+    padding: 30px;
+    height: 520px;
+}
+.test__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Center-align items vertically */
+    padding: 20px; /* Optional padding for spacing */
+    margin-left: 40px;
+  }
+  
+  .test__about {
+    flex: 1; /* Takes equal space on one side */
+    margin-right: 20px; /* Optional spacing between the divs */
+  }
+  
+  .test__img {
+    flex: 1; /* Takes equal space on the other side */
+    display: flex;
+    justify-content: center; /* Center-align the button */
+  }
+
+/* ----------------Our-Moto section-------------------------- */
+.moto
+{
+    display: flex;
+    align-items: center;
+    height: 450px;
     background: linear-gradient(90deg, #b3cde9, #f2f6fc);
-    padding: 30px 0;
+    text-align: center;
 }
-.content-width {
+.moto__content {
     width: 80%;
     margin: auto;
     justify-content: space-evenly;
 }
-.column-content p.headings-h4 {
-    color: #4d2f92;
-    font-size: 2em;
-    font-weight: bold;
-}
-.primary-heading-font p {
-    color: #000;
-    font-size: 1.5em;
-    font-weight: bold;
-}
-.primary-heading-content p.paragraph {
-    color: #000;
-    font-size: 1em;
-}
-.primary-heading-footer h4 {
-    color: #000;
-    font-size: 1.5em;
-    font-weight: bold;
-}
 .dark-hr {
-    border: none; /* Remove default border */
-    height: 1px; /* Set height of the line */
-    background-color: #333; /* Dark grey color */
-    margin: 20px 0; /* Adjust margin as needed */
+    border: none;
+    height: 1px;
+    background-color: #333;
+    margin: 20px 0;
 }
 
-/* Base Styles */
-.our-teachers {
-    background-color: lightgreen;
-    padding: 20px 0;
-    position: relative;
-    height: 500px;
-}
-
-.our-teachers-images {
-    display: flex;
-    overflow: hidden;
-    width: 100%;
-    transition: transform 0.5s ease-in-out;
-}
-
-.teacher-card {
-    flex: 0 0 33.33%; /* Show three cards at a time */
-    position: relative;
-    overflow: hidden;
-    box-sizing: border-box;
-    transition: transform 0.3s ease-in-out;
-    margin: 0 5px;
-    height: 350px;
-}
-
-.teacher-card-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.teacher-card-name-role {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    background-color: rgba(25, 25, 25, 0.7);
-    color: white;
+/* ------------------------Customer-Reviews section------------- */
+.reviews
+{
     text-align: center;
-    padding: 10px 0;
-    z-index: 10;
+    min-height: 570px;
 }
-
-.teacher-card-name-role h5,
-.teacher-card-name-role p {
-    margin: 0;
-    padding: 0;
-}
-
-.teacher-card-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(25, 25, 25, 0.8); /* Dark greyish color */
-    color: white;
+.reviews__content--container
+{
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    text-align: center;
-    z-index: 5;
-    padding: 20px;
-    box-sizing: border-box;
 }
-
-.teacher-card:hover .teacher-card-img img {
-    transform: scale(1.1);
-}
-
-.teacher-card:hover .teacher-card-overlay {
-    opacity: 1;
-}
-
-.teacher-card:hover .teacher-card-name-role {
-    opacity: 0; /* Hide the name and role on hover */
-}
-
-.social-icons a {
-    margin: 0 5px;
-    color: white;
-    font-size: 20px;
-    text-decoration: none;
-}
-
-.social-icons a:hover {
-    color: #ddd; /* Lighter color on hover */
-}
-
-/* Navigation Arrows */
-.nav-arrow {
-    background-color: transparent;
-    border: none;
-    font-size: 2rem;
-    cursor: pointer;
-    color: #333;
-    z-index: 20;
-}
-
-.prev-arrow {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.next-arrow {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.testimonials
+.reviews__content--carousel
 {
-    background-color: #019DD7;
-}
-/* .user-approved {
-    background-image: url("assets/images/UserApproved.png");
-} */
-
-.user-reviews {
-    position: relative;
-    width: 30%;
-    height: 200px; /* Adjust as per your content */
-    overflow: hidden;
-  }
-  
-  .review {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    animation: slideReviews 30s infinite;
-  }
-  
-  /* Define keyframes for sliding effect */
-  @keyframes slideReviews {
-    0%, 25% { opacity: 1; transform: translateX(0); }
-    30%, 100% { opacity: 0; transform: translateX(-100%); }
-  }
-  
-  /* .review:nth-child(1) {
-    animation-delay: 0s;
-  } */
-  
-  .review:nth-child(2) {
-    animation-delay: 10s;
-  }
-  
-  .review:nth-child(3) {
-    animation-delay: 20s;
-  }
-  
-.footer {
-    background-color: black; /* Light background */
-    padding: 20px; /* Padding for better spacing */
-    text-align: center; /* Center text */
-    height: 250px;
-}
-.footer-divider {
-    border: none; /* Remove default border */
-    height: 1px; /* Set height for the line */
-    background-color: white; /* Set line color to white */
-    margin: 20px 0; /* Add margin for spacing */
-}
-.footer-content-menus {
-    list-style-type: none; /* Remove bullet points */
-    padding: 0; /* Remove default padding */
-}
-
-.footer-content-menus li {
-    display: inline; /* Display items inline */
-    margin: 0 15px; /* Add space between items */
-    font-size: 16px; /* Font size */
-    color: #3bcff0; /* Default text color */
-}
-
-.footer-content-menus li.highlight {
-    color: #3bcff0; /* Highlighted color for the third item */
-    font-weight: bold; /* Make it bold */
-}
-
-.footer-bottom {
-    margin-top: 10px; /* Space above the copyright text */
-    font-size: 14px; /* Font size for copyright */
-    color: #666; /* Lighter color for copyright */
-}
-
-/* Media Queries */
-@media (max-width: 991.98px) {
-    .teacher-card {
-        flex: 0 0 50%; /* Show two cards at a time on smaller screens */
-    }
-}
-
-@media (max-width: 767.98px) {
-    .teacher-card {
-        flex: 0 0 100%; /* Show one card at a time on the smallest screens */
-    }
-
-    .prev-arrow, .next-arrow {
-        font-size: 1.5rem;
-    }
-}
-
-  
-
-
-
-/* Media Queries */
-@media (max-width: 1199.98px) {
-    .desktop-only {
-        max-width: 500px;
-        top: 150px;
-        height: auto;
-    }
-
-    .custom-button {
-        top: 350px;
-        left: 100px;
-    }
-}
-
-@media (max-width: 991.98px) {
-    .desktop-only {
-        max-width: 400px;
-        top: 100px;
-        height: auto;
-    }
-
-    .custom-button {
-        top: 300px;
-        left: 80px;
-    }
-
-    .image-large {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .desktop-only {
-        display: none;
-    }
-
-    .custom-button {
-        top: 250px;
-        left: 50px;
-    }
-
-    .d-flex.flex-md-row {
-        flex-direction: column;
-    }
-
-    .image-large, .image-small {
-        max-width: 100%;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-    .desktop-only {
-        display: none;
-    }
-
-    .custom-button {
-        top: 200px;
-        left: 30px;
-    }
-
-    .d-flex.flex-md-row {
-        flex-direction: column;
-    }
-
-    .image-large, .image-small {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .desktop-only {
-        display: none;
-    }
-
-    .course-navigation-button {
-        bottom: 10px;
-        right: 125px;
-    }
-
-    .d-flex.flex-md-row {
-        flex-direction: column;
-    }
-
-    .image-large, .image-small {
-        max-width: 100%;
-    }
-}
-.flex-fill.position-relative {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
+    margin-top: 40px;
+}
+.reviews__content--carouselresponsive
+{
+    display: none;
+}
+.reviews__content--carouselimg
+{
+    max-width: 350px;
+}
+.reviews__content--carouselcomments
+{
+    background: #fff;
+    width: 27%;
+    margin-left: -2rem;
+    padding: 20px 15px;
+    box-shadow: 0 2px 4px #00000040;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+    color: #FCAF26;
+    font-style: italic;
+
+}
+.reviews__dots
+{
+    text-align: center;
+    margin-top: 40px;
+}
+.reviews__toggle-btn {
+    display: none;
+} 
+.dot 
+{
+    height: 15px;
+    width: 15px;
+    margin: 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.dot.active 
+{
+   background-color: #717171;
+}
+.dot:hover 
+{
+    background-color: #717171;
+}
+
+/* Media Queries for responsive layout */
+@media (max-width: 767.98px) {
+    /* Hide the specified divs on small screens (phones) */
+    .courses__infoblock,
+    .courses__infoblock1,
+    .courses__infoblock2 {
+        display: none;
+    }
+
+    /* Display courses in a column layout on small screens */
+    .courses__list {
+        flex-direction: column;
+        align-items: center; /* Center the course elements in the column */
+    }
+
+    .courses__course {
+        width: 100%; /* Make each course take up full width */
+        margin-bottom: 20px; /* Add space between course items */
+    }
+
+    .courses__image {
+        width: 100%; /* Ensure the images resize to fit the screen */
+        max-width: 100%; /* Remove max-width constraint */
+        height: auto;
+    }
+    .reviews__content--carouselresponsive
+    {
+        display: block;
+        position: relative;
+        max-width: 300px;
+        flex: 0 0 33.33%;
+        overflow: hidden;
+        box-sizing: border-box;
+        transition: transform 0.3s ease-in-out;
+        margin: 0 5px;
+        height: 350px;
+    }
+    .reviews__content--carouselresponsive:hover .carouselresponsive__overlay {
+        opacity: 1;
+    }
+    .carouselresponsive__overlay
+    {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(25, 25, 25, 0.8); /* Dark greyish color */
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        text-align: center;
+        z-index: 5;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    .reviews__content--carousel
+    {
+        display: none;
+    }
 }

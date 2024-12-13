@@ -1,754 +1,100 @@
-<body>
+<div *ngIf="!isTestFormHidden;else testPage" class="form-body">
+    <div class="row">
+        <div class="form-holder">
+            <div class="form-content">
+                <div class="form-items">
+                    <h3>Register</h3>
+                    <p>Fill in the data below.</p>
+                    <form class="requires-validation" [formGroup]="testObj" (ngSubmit)="testInfoForm()">
+
+                        <div class="col-md-12">
+                           <input class="form-control" type="text" name="fullname" formControlName="fullname" placeholder="Full Name" required>
+                        </div>
+                        <div *ngIf="testObj.get('fullname')?.invalid && (testObj.get('fullname')?.touched)" class="text-danger">
+                            <small *ngIf="testObj.get('fullname')?.errors?.['required']">Name is required.</small>
+                        </div>
+
+                        <div class="col-md-12">
+                            <input class="form-control" type="email" name="email" formControlName="email" placeholder="E-mail Address" required>
+                        </div>
+                        <div *ngIf="testObj.get('email')?.invalid && (testObj.get('email')?.touched)" class="text-danger">
+                            <small *ngIf="testObj.get('email')?.errors?.['required']">Email is required.</small>
+                            <small *ngIf="testObj.get('email')?.errors?.['email']">Invalid email format.</small>
+                        </div>
+
+                        <div class="col-md-12">
+                            <input class="form-control" type="text" name="contact" formControlName="contact" placeholder="Contact" required>
+                        </div>
+                        <div *ngIf="testObj.get('contact')?.invalid && (testObj.get('contact')?.touched)" class="text-danger">
+                            <small *ngIf="testObj.get('contact')?.errors?.['required']">Contact is required.</small>
+                            <small *ngIf="testObj.get('contact')?.errors?.['tenDigit']">Contact should be of 10 digits.</small>
+                        </div>
+
+                       <div class="col-md-12">
+                            <select class="form-select mt-3" formControlName="subject">
+                                  <option selected disabled value="">Subject</option>
+                                  <option value="PublicSpeaking">Public Speaking</option>
+                                  <option value="Programming">Programming</option>
+                                  <option value="Science">Science</option>
+                                  <option value="Math">Maths</option>
+                           </select>
+                       </div>
+                       <div *ngIf="testObj.get('subject')?.invalid && (testObj.get('subject')?.touched)" class="text-danger">
+                         <small *ngIf="testObj.get('subject')?.errors?.['required']">Subject is required.</small>
+                       </div>
+
+
+                       <div class="col-md-12">
+                          <input class="form-control" type="date" name="dob" formControlName="dob" placeholder="DOB" required>
+                       </div>
+                       <div *ngIf="testObj.get('dob')?.invalid && (testObj.get('dob')?.touched)" class="text-danger">
+                         <small *ngIf="testObj.get('dob')?.errors?.['required']">DOB is required.</small>
+                       </div>
+
+                        <div class="form-button mt-3">
+                            <button id="submit" type="submit" class="btn btn-primary">Start-Test</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #testPage>
     <div class="test-page container">
         <div class="test-page-navbar">
             <ul class="nav justify-content-around text-white">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Public Speaking Test</a>
+                    <a class="nav-link" href="#">{{studentSubject}}</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">Total Questions: 5</a>
                 </li>
             </ul>
         </div>
-        <div class="test-page-questions" *ngIf="studentAge >= 7 && studentAge <= 10;">
+        <div class="test-page-questions">
             <form [formGroup]="saveResponses">
-                <div class="question">
-                    <h2>1: What should you do before you start speaking?</h2>
-                    <div class="options">
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option1" id="before1" formControlName="option1" value="a">
-                            <label class="form-check-label" for="before1">
-                                Take a deep breath
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option1" id="before2" formControlName="option1" value="b">
-                            <label class="form-check-label" for="before2">
-                                Start shouting
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option1" id="before3" formControlName="option1" value="c">
-                            <label class="form-check-label" for="before3">
-                                Run away
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option1" id="before4" formControlName="option1" value="d">
-                            <label class="form-check-label" for="before4">
-                                Close your eyes
-                            </label>
-                        </div>
-                    </div>
+              <div class="question" *ngFor="let question of filteredQuestion; let i = index">
+                <h2>{{ i + 1 }}: {{ question.text }}</h2>
+                <div class="options">
+                  <div class="options-box" *ngFor="let option of question.options; let j = index">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      [name]="'option' + (i + 1)"
+                      [id]="'option' + i + j"
+                      [formControlName]="'option' + (i + 1)"
+                      [value]="option"
+                    />
+                    <label class="form-check-label" [for]="'option' + i + j">
+                      {{ option }}
+                    </label>
+                  </div>
                 </div>
-                <div class="question">
-                    <h2>2: Why is eye contact important?</h2>
-                    <div class="options">
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option2" id="contact1" formControlName="option2" value="a">
-                            <label class="form-check-label" for="contact1">
-                                It shows you are confident
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option2" id="contact2" formControlName="option2" value="b">
-                            <label class="form-check-label" for="contact2">
-                                It helps you read your notes
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option2" id="contact3" formControlName="option2" value="c">
-                            <label class="form-check-label" for="contact3">
-                                It lets you see who is there
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option2" id="contact4" formControlName="option2" value="d">
-                            <label class="form-check-label" for="contact4">
-                                It helps you stay quiet
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="question">
-                    <h2>3: What should you do if you forget your words?</h2>
-                    <div class="options">
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option3" id="forget1" formControlName="option3" value="a">
-                            <label class="form-check-label" for="forget1">
-                                Pause and take a breath
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option3" id="forget2" formControlName="option3" value="b">
-                            <label class="form-check-label" for="forget2">
-                                Run off the stage
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option3" id="forget3" formControlName="option3" value="c">
-                            <label class="form-check-label" for="forget3">
-                                Start crying
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option3" id="forget4" formControlName="option3" value="d">
-                            <label class="form-check-label" for="forget4">
-                                Talk faster
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="question">
-                    <h2>4: How can you make your speech interesting?</h2>
-                    <div class="options">
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option4" id="interesting1" formControlName="option4" value="a">
-                            <label class="form-check-label" for="interesting1">
-                                Use funny stories or examples
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option4" id="interesting2" formControlName="option4" value="b">
-                            <label class="form-check-label" for="interesting2">
-                                Speak in a monotone voice
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option4" id="interesting3" formControlName="option4" value="c">
-                            <label class="form-check-label" for="interesting3">
-                                Look at the floor
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option4" id="interesting4" formControlName="option4" value="d">
-                            <label class="form-check-label" for="interesting4">
-                                Use difficult words
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="question">
-                    <h2>5: What is a good way to practice your speech?</h2>
-                    <div class="options">
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option5" id="practice1" formControlName="option5" value="a">
-                            <label class="form-check-label" for="practice1">
-                                Practice in front of a mirror
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option5" id="practice2" formControlName="option5" value="b">
-                            <label class="form-check-label" for="practice2">
-                                Practice in a loud place
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option5" id="practice3" formControlName="option5" value="c">
-                            <label class="form-check-label" for="practice3">
-                                Only read it once
-                            </label>
-                        </div>
-                        <div class="options-box">
-                            <input class="form-check-input" type="radio" name="option5" id="practice4" formControlName="option5" value="d">
-                            <label class="form-check-label" for="practice4">
-                                Ignore the mistakes
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>       
-        <div class="test-page-questions" *ngIf="studentAge >= 11 && studentAge <= 15;">
-            <form [formGroup]="saveResponses">
-                <div class="questions-set">
-                    <!-- Question 1 -->
-                    <div class="question">
-                        <h2>1: What is an important aspect of public speaking?</h2>
-                        <div class="options">
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" formControlName="option1" id="aspect1" value="a">
-                                    <label class="form-check-label" for="aspect1">
-                                        Clear pronunciation
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" formControlName="option2" id="aspect2" value="b">
-                                    <label class="form-check-label" for="aspect2">
-                                        Wearing bright clothes
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" formControlName="option3" id="aspect3" value="c">
-                                    <label class="form-check-label" for="aspect3">
-                                        Speaking very fast
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" formControlName="option4" id="aspect4" value="d">
-                                    <label class="form-check-label" for="aspect4">
-                                        Using big words
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-            
-                    <!-- Question 2 -->
-                    <div class="question">
-                        <h2>2: How can you make your speech more engaging?</h2>
-                        <div class="options">
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" formControlName="option2" id="engage1" value="a">
-                                    <label class="form-check-label" for="engage1">
-                                        By making eye contact with the audience
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" formControlName="option2" value="b">
-                                    <label class="form-check-label" for="engage2">
-                                        By reading from your notes the whole time
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" formControlName="option2" value="c">
-                                    <label class="form-check-label" for="engage3">
-                                        By speaking in a monotone voice
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" formControlName="option2" value="d">
-                                    <label class="form-check-label" for="engage4">
-                                        By avoiding any hand gestures
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-            
-                    <!-- Question 3 -->
-                    <div class="question">
-                        <h2>3: What should you do if you forget part of your speech?</h2>
-                        <div class="options">
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" formControlName="option3" value="a">
-                                    <label class="form-check-label" for="forget1">
-                                        Panic and leave the stage
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" formControlName="option3" value="b">
-                                    <label class="form-check-label" for="forget2">
-                                        Try to remember and continue speaking
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" formControlName="option3" value="c">
-                                    <label class="form-check-label" for="forget3">
-                                        Apologize and stop the speech
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" formControlName="option3" value="d">
-                                    <label class="form-check-label" for="forget4">
-                                        Ask someone from the audience to help
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-            
-                    <!-- Question 4 -->
-                    <div class="question">
-                        <h2>4: Why is practicing your speech important?</h2>
-                        <div class="options">
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" formControlName="option4" value="a">
-                                    <label class="form-check-label" for="practice1">
-                                        To memorize every word perfectly
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" formControlName="option4" value="b">
-                                    <label class="form-check-label" for="practice2">
-                                        To feel more comfortable and confident
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" formControlName="option4" value="c">
-                                    <label class="form-check-label" for="practice3">
-                                        To impress your friends
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" formControlName="option4" value="d">
-                                    <label class="form-check-label" for="practice4">
-                                        To make your speech longer
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-            
-                    <!-- Question 5 -->
-                    <div class="question">
-                        <h2>5: What is one way to start your speech strongly?</h2>
-                        <div class="options">
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" formControlName="option5" id="start1" value="a">
-                                    <label class="form-check-label" for="start1">
-                                        By telling a personal story
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" formControlName="option5" value="b">
-                                    <label class="form-check-label" for="start2">
-                                        By listing facts and statistics
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" formControlName="option5" value="c">
-                                    <label class="form-check-label" for="start3">
-                                        By asking a question to the audience
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" formControlName="option5" value="d">
-                                    <label class="form-check-label" for="start4">
-                                        By introducing yourself quickly
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>        
-        <div class="test-page-questions" *ngIf="studentAge>=16 && studentAge<=20;">
-            <form [formGroup]="saveResponses">
-                <div class="questions-set">
-                    <div class="question">
-                        <h2>1: What is the primary goal of public speaking?</h2>
-                        <div class="options">
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="goal1" formControlName="option1" value="a">
-                                    <label class="form-check-label" for="goal1">
-                                        To inform
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="goal2" formControlName="option1" value="b">
-                                    <label class="form-check-label" for="goal2">
-                                        To persuade
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="goal3" formControlName="option1" value="c">
-                                    <label class="form-check-label" for="goal3">
-                                        To entertain
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="goal4" formControlName="option1" value="d">
-                                    <label class="form-check-label" for="goal4">
-                                        All of the above
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>2: Which of the following is a key element of a successful speech?</h2>
-                        <div class="options">
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="successful1" formControlName="option2" value="a">
-                                    <label class="form-check-label" for="successful1">
-                                        Eye contact
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="successful2" formControlName="option2" value="b">
-                                    <label class="form-check-label" for="successful2">
-                                        Hand gestures
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="successful3" formControlName="option2" value="c">
-                                    <label class="form-check-label" for="successful3">
-                                        Clear articulation
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="successful4" formControlName="option2" value="d">
-                                    <label class="form-check-label" for="successful4">
-                                        All of the above
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>3: What is an effective way to start a speech?</h2>
-                        <div class="options">
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="start1" formControlName="option3" value="a">
-                                    <label class="form-check-label" for="start1">
-                                        With a joke
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="start2" formControlName="option3" value="b">
-                                    <label class="form-check-label" for="start2">
-                                        With a question
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="start3" formControlName="option3" value="c">
-                                    <label class="form-check-label" for="start3">
-                                        With a quote
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="start4" formControlName="option3" value="d">
-                                    <label class="form-check-label" for="start4">
-                                        Any of the above
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>4: How can you manage stage fright during a speech?</h2>
-                        <div class="options">
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="fright1" formControlName="option4" value="a">
-                                    <label class="form-check-label" for="fright1">
-                                        Deep breathing
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="fright2" formControlName="option4" value="b">
-                                    <label class="form-check-label" for="fright2">
-                                        Visualization techniques
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="fright3" formControlName="option4" value="c">
-                                    <label class="form-check-label" for="fright3">
-                                        Practice and preparation
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="fright4" formControlName="option4" value="d">
-                                    <label class="form-check-label" for="fright4">
-                                        All of the above
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>5: Why is audience engagement important in public speaking?</h2>
-                        <div class="options">
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="engagement1" formControlName="option5" value="a">
-                                    <label class="form-check-label" for="engagement1">
-                                        It keeps the audience interested
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="engagement2" formControlName="option5" value="b">
-                                    <label class="form-check-label" for="engagement2">
-                                        It helps to convey the message effectively
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="engagement3" formControlName="option5" value="c">
-                                    <label class="form-check-label" for="engagement3">
-                                        It builds a connection with the audience
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="engagement4" formControlName="option5" value="d">
-                                    <label class="form-check-label" for="engagement4">
-                                        All of the above
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </form>
         </div>
-        <div class="test-page-questions" *ngIf="studentAge > 21;">
-            <form [formGroup]="saveResponses">
-                <div class="questions-set">
-                    <div class="question">
-                        <h2>1: What is the importance of audience analysis in public speaking?</h2>
-                        <div class="options">
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="audience1" formControlName="option1" value="a">
-                                    <label class="form-check-label" for="audience1">
-                                        It helps in tailoring the message to the audience's interests and needs
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="audience2" formControlName="option1" value="b">
-                                    <label class="form-check-label" for="audience2">
-                                        It ensures compliance with legal standards
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="audience3" formControlName="option1" value="c">
-                                    <label class="form-check-label" for="audience3">
-                                        It focuses on improving speaker's personal skills
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-1 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option1" id="audience4" formControlName="option1" value="d">
-                                    <label class="form-check-label" for="audience4">
-                                        It is not relevant to the effectiveness of the speech
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>2: How does incorporating storytelling enhance a public speech?</h2>
-                        <div class="options">
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="storytelling1" formControlName="option2" value="a">
-                                    <label class="form-check-label" for="storytelling1">
-                                        It makes the speech more engaging and memorable
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="storytelling2" formControlName="option2" value="b">
-                                    <label class="form-check-label" for="storytelling2">
-                                        It simplifies complex information
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="storytelling3" formControlName="option2" value="c">
-                                    <label class="form-check-label" for="storytelling3">
-                                        It establishes credibility with the audience
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-2 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option2" id="storytelling4" formControlName="option2" value="d">
-                                    <label class="form-check-label" for="storytelling4">
-                                        All of the above
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>3: What role does non-verbal communication play in delivering a powerful speech?</h2>
-                        <div class="options">
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="nonverbal1" formControlName="option3" value="a">
-                                    <label class="form-check-label" for="nonverbal1">
-                                        It reinforces the spoken message and conveys emotions
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="nonverbal2" formControlName="option3" value="b">
-                                    <label class="form-check-label" for="nonverbal2">
-                                        It is secondary to the content of the speech
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="nonverbal3" formControlName="option3" value="c">
-                                    <label class="form-check-label" for="nonverbal3">
-                                        It is only relevant in informal settings
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-3 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option3" id="nonverbal4" formControlName="option3" value="d">
-                                    <label class="form-check-label" for="nonverbal4">
-                                        It is not important in modern public speaking
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>4: How can a speaker effectively handle difficult questions from the audience?</h2>
-                        <div class="options">
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="handling1" formControlName="option4" value="a">
-                                    <label class="form-check-label" for="handling1">
-                                        By staying calm and providing thoughtful responses
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="handling2" formControlName="option4" value="b">
-                                    <label class="form-check-label" for="handling2">
-                                        By avoiding the questions altogether
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="handling3" formControlName="option4" value="c">
-                                    <label class="form-check-label" for="handling3">
-                                        By redirecting the questions to someone else
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-4 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option4" id="handling4" formControlName="option4" value="d">
-                                    <label class="form-check-label" for="handling4">
-                                        By giving a vague or non-committal answer
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="question">
-                        <h2>5: What strategies can be used to tailor a speech for a specific industry or professional audience?</h2>
-                        <div class="options">
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="tailor1" formControlName="option5" value="a">
-                                    <label class="form-check-label" for="tailor1">
-                                        Research industry-specific terminology and trends
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="tailor2" formControlName="option5" value="b">
-                                    <label class="form-check-label" for="tailor2">
-                                        Include examples and case studies relevant to the industry
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="tailor3" formControlName="option5" value="c">
-                                    <label class="form-check-label" for="tailor3">
-                                        Address common challenges and opportunities within the industry
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="option-5 p-1">
-                                <div class="options-box">
-                                    <input class="form-check-input" type="radio" name="option5" id="tailor4" formControlName="option5" value="d">
-                                    <label class="form-check-label" for="tailor4">
-                                        Ensure the content is generalized and not specific
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>     
         <button type="button" class="submit-button" (click)="SubmitTest()">Submit Test</button>
     </div>
-</body>
+</ng-template>

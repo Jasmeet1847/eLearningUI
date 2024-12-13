@@ -1,3 +1,8 @@
+/* body{
+    font-family: Lato, sans-serif !important;
+    letter-spacing: inherit !important;
+} */
+
 .modal-header {
     display: flex;
     justify-content: space-between;
@@ -6,8 +11,18 @@
     padding: 1rem 1.5rem;
 }
 
-.modal-body {
+.teacher-modal
+{
     padding: 1.5rem;
+    display: flex;
+    justify-content: space-around;
+}
+
+.know-teacher-heading
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .teacher-intro img {
@@ -15,17 +30,26 @@
     height: auto;
 }
 
-.about-teacher {
+/* .about-teacher {
     max-width: 60%;
-}
+} */
 
 .teacher-name {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
+    margin-top: 5px;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 5px;
 }
 
-.teacher-info-short-description {
-    margin-top: 0.5rem;
+.teacher-qualification {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.about-teacher-bio {
+    font-weight: 400;
+    letter-spacing: .2px;
+    width: 400px;
 }
 
 .headings-h4 {

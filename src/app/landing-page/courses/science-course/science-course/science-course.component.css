@@ -1,26 +1,37 @@
-.science-course-sections {
+body{
+    font-family: Lato, sans-serif !important;
+    letter-spacing: inherit !important;
+    overflow: hidden;
+}
+.science-maths-course__section {
     display: flex;
-    height: 100%;
+    height: 100vh;
 }
 
-.science-course-content-container {
+.science-maths-course__content {
     margin-top: 50px;
-    height: 100%;
+    width: 100%;
+    height: calc(100vh - 50px);
+    overflow-y: auto;
 }
-
-.science-course-content {
+.science-maths-course__contentboard {
     width: 100%;
     min-height: 300px;
     background-color: skyblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
 }
 
-.science-course-header {
+.contentboard__header {
     color: white;
     font-size: 24px;
     margin-bottom: 20px;
 }
 
-.multiselect-box {
+.contentboard__multiselectbox {
     border: 2px dashed white;
     position: relative;
     color: white;
@@ -32,7 +43,7 @@
     align-items: center;
 }
 
-.selected-options {
+.multiselectbox__selectedoptions {
     color: #F4F4F4;
     cursor: pointer;
     max-width: 200px;
@@ -45,7 +56,7 @@
     align-items: center;
 }
 
-.available-options {
+.multiselectbox__availableoptions {
     gap: 16px 12px;
     display: flex;
     flex-wrap: wrap;
@@ -66,6 +77,11 @@
     align-items: center;
 }
 
+.option
+{
+    text-decoration: none !important;
+}
+
 .option-bundle:hover {
     background-color: white;
     color: blue;
@@ -84,21 +100,38 @@
     margin-right: 5px;
 }
 
-/* .option:hover {
-    color: blue;
-} */
-
 .section-title {
     font-size: 24px;
     margin-bottom: 20px;
 }
 
-.teacher-card {
-    width: 18rem;
+.science-maths-course__availableteachers
+{
+    margin-top: 20px;
+    text-align: center;
+}
+
+.science-maths-course__availableteachers .teacher-card
+{
+    /* flex: 1 1 100%; */
+    max-width: 400px;
+    margin: 10px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.availableteachers__teacherslist
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    padding: 5px;
 }
 
 .teacher-image {
-    width: 100%;
+    max-width: 350px;
+    height: auto;
 }
 
 .card-body {
@@ -113,4 +146,13 @@
 .teacher-qualification {
     font-size: 14px;
     margin-bottom: 20px;
+}
+.teacher-card:hover {
+    transform: translateY(-10px);
+}
+
+@media (min-width: 992px) {
+    .science-maths-course__availableteachers .teacher-card {
+        max-width: 400px;
+    }
 }

@@ -1,45 +1,45 @@
-<app-navbar></app-navbar>
 <body>
-    <div class="science-course-container">
-        <div class="science-course-sections d-flex p-0">
+    <app-navbar></app-navbar>
+    <div class="science-maths-course">
+        <section class="science-maths-course__section">
             <app-menubar></app-menubar>
-            <div class="science-course-content-container container-fluid p-0">
-                <div class="science-course-content d-flex flex-column align-items-center justify-content-center">
-                    <div class="science-course-header">Select Your Class!</div>
-                    <div class="multiselect-box">
-                        <div class="selected-options" *ngFor="let selectedOption of selectedCourseOptions">
+            <div class="science-maths-course__content">
+                <div class="science-maths-course__contentboard">
+                    <div class="contentboard__header">What do you want to learn today?</div>
+                    <div class="contentboard__multiselectbox">
+                        <div class="multiselectbox__selectedoptions" *ngFor="let selectedOption of selectedCourseOptions">
                             <a class="option">
                               {{ selectedOption }}
                             </a>
                             <span (click)="removeFromSelection(selectedOption)" class="remove-option">-</span>
                         </div>
                     </div>
-                    <div class="available-options">
-                        <div class="option-bundle" *ngFor="let option of options">
-                            <a class="option" (click)="addToSelection(option)">
+                    <div class="multiselectbox__availableoptions">
+                        <div class="option-bundle" (click)="addToSelection(option)" *ngFor="let option of options">
+                            <a class="option">
                               {{ option }}
                             </a>
                             <span class="add-option">+</span>
                         </div>
                     </div>
                 </div>
-                <div class="available-teachers mt-4 text-center">
-                    <p class="section-title">Available Teachers</p>
-                    <div class="d-flex flex-wrap align-items-center justify-content-around p-3">
+                <div class="science-maths-course__availableteachers">
+                    <p class="availableteachers__heading headings-h4">Available Teachers</p>
+                    <div class="availableteachers__teacherslist">
                         <div class="teacher-card" *ngFor="let teacher of teacherList">
                             <img class="teacher-image" [src]="teacher.introVideo" alt="Teacher image">
                             <div class="card-body">
                               <h5 class="teacher-name">{{ teacher.name }}</h5>
                               <p class="teacher-qualification">{{ teacher.designation }}</p>
-                              <button class="btn custom-button" data-toggle="modal" data-target="#bookSessionModal" (click)="checkModal(teacher.name)">Book Session</button>
-                              <button class="btn custom-button" data-toggle="modal" data-target=".know-teacher-modal" (click)="knowTeacher(teacher);">Know Teacher</button>
+                              <button class="custom-button1" style="margin-inline-end: 4px;" data-toggle="modal" data-target="#bookSessionModal" (click)="checkModal(teacher.name)">Book Session</button>
+                              <button class="custom-button1" data-toggle="modal" data-target=".know-teacher-modal" (click)="knowTeacher(teacher);">Know Teacher</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </body>
-<app-book-session [selectedOptions]="selectedCourseOptions" [teacherInfo]="chosenTeacherName"></app-book-session>
+<app-book-session [selectedOptions]="selectedCourseOptions" [teacherInfo]="chosenTeacherName" [subject]="subjectInfo"></app-book-session>
 <app-know-teacher [teacher]="selectedTeacher"></app-know-teacher>

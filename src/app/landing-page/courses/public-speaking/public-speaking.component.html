@@ -1,38 +1,45 @@
-<app-navbar></app-navbar>
 <body>
-    <div class="public-speaking p-0 mt-10 container-fluid d-flex">
-        <app-menubar></app-menubar>
-        <div class="publicspeaking-content mx-auto p-5">
-            <div class="publicspeaking-header container d-flex align-items-center justify-content-around mt-4">
-                <img class="img-fluid border-thick" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" style="max-width: 400px;">
-                <div class="test-course" style="text-align: center;">
-                    <p class="headings">Welcome to Public Speaking</p>
-                    <a class="btn custom-button" data-toggle="modal" data-target="#testModal">Take Test</a>
+    <app-navbar></app-navbar>
+    <div class="public-speaking-course">
+        <section class="public-speaking-course__section">
+            <app-menubar></app-menubar>
+            <div class="public-speaking-course__content">
+                <div class="public-speaking-course__contentboard">
+                    <div class="contentboard__header">What do you want to learn today?</div>
+                    <div class="contentboard__multiselectbox">
+                        <div class="multiselectbox__selectedoptions" *ngFor="let selectedOption of selectedCourseOptions">
+                            <a class="option">
+                              {{ selectedOption }}
+                            </a>
+                            <span (click)="removeFromSelection(selectedOption)" class="remove-option">-</span>
+                        </div>
+                    </div>
+                    <div class="multiselectbox__availableoptions">
+                        <div class="option-bundle" (click)="addToSelection(option)" *ngFor="let option of options">
+                            <a class="option">
+                              {{ option }}
+                            </a>
+                            <span class="add-option">+</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="about-course-wrapper mt-3">
-                <p class="headings-h4">Public Speaking</p>
-                <p class="paragraph">At ThriveMinds, we empower you to master the art of public speaking with confidence. Established by leading speakers and educators, we provide an immersive and empowering experience designed for your success. Elevate your voice, engage any audience, and enhance your public speaking skills with us. Visit our Courses page to explore our comprehensive range of public speaking courses, tailored for all proficiency levels. Whether you are a beginner seeking foundational skills or an advanced speaker aiming to refine your expertise, we have the perfect course to meet your needs and goals
-                </p>    
-            </div>
-            <div class="available-teachers mt-4 text-center">
-                <p class="section-title headings-h4">Available Teachers</p>
-                <div class="d-flex flex-wrap align-items-center justify-content-around p-3">
-                    <div class="teacher-card" *ngFor="let teacher of teacherList">
-                        <img class="teacher-image" [src]="teacher.introVideo" alt="Teacher image">
-                        <div class="card-body">
-                          <h5 class="teacher-name">{{ teacher.name }}</h5>
-                          <p class="teacher-qualification">{{ teacher.designation }}</p>
-                          <button class="btn custom-button" data-toggle="modal" data-target="#bookSessionModal" (click)="isTestTaken(teacher.name,teacher.email)">Book Session</button>
-                          <button class="btn custom-button" data-toggle="modal" data-target=".know-teacher-modal" (click)="knowTeacher(teacher);">Know Teacher</button>
+                <div class="public-speaking-course__availableteachers">
+                    <p class="availableteachers__heading headings-h4">Available Teachers</p>
+                    <div class="availableteachers__teacherslist">
+                        <div class="teacher-card" *ngFor="let teacher of teacherList">
+                            <img class="teacher-image" [src]="teacher.introVideo" alt="Teacher image">
+                            <div class="card-body">
+                              <h5 class="teacher-name">{{ teacher.name }}</h5>
+                              <p class="teacher-qualification">{{ teacher.designation }}</p>
+                              <button class="custom-button1" style="margin-inline-end: 4px;" data-toggle="modal" data-target="#bookSessionModal" (click)="checkModal(teacher.name)">Book Session</button>
+                              <button class="custom-button1" data-toggle="modal" data-target=".know-teacher-modal" (click)="knowTeacher(teacher);">Know Teacher</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </body>
-
-<app-book-session [teacherInfo]="chosenTeacherName" [teacherEmail]="chosenTeacherEmail"></app-book-session>
-<app-take-test></app-take-test>
+<app-book-session [selectedOptions]="selectedCourseOptions" [teacherInfo]="chosenTeacherName" [subject]="subjectInfo"></app-book-session>
 <app-know-teacher [teacher]="selectedTeacher"></app-know-teacher>

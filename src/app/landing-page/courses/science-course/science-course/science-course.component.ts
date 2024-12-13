@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { AboutTeacher } from 'src/app/core/interfaces/about-teacher';
 import { CourseService } from 'src/app/core/services/course.service';
 import { SweetalertService } from 'src/app/core/services/sweetalert.service';
@@ -13,7 +13,7 @@ export class ScienceCourseComponent implements OnInit {
   selectedTeacher: AboutTeacher | null = null;
   teacherDynamicList: AboutTeacher[] = [];
   chosenTeacherName?:string;
-  subject: string = "CrashCourse";
+  subjectInfo: string = "Science";
   options: string[] = ['1st', '2nd', '3rd', '4th','5th','6th','7th','8th','9th','10th'];
 
   // Static teacher list
@@ -57,7 +57,7 @@ export class ScienceCourseComponent implements OnInit {
   }
 
   fetchTeachers(): void {
-    this._service.getTeachersByCourse(this.subject).subscribe({
+    this._service.getTeachersByCourse(this.subjectInfo).subscribe({
       next: (response: AboutTeacher[]) => {
         this.teacherDynamicList = response;  //this will be binded to template once backend is done
       },

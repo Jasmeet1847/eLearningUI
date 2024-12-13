@@ -5,29 +5,53 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .custom-button{
     background-color: #ff7f50;
     color: white;
-    border-color: white;
-    padding: 5px 10px 5px 10px;
-}
-.course-navigation-button {
+    border: 1px solid #ff7f50;
+    border-radius: 5px;
+    padding: 9px 25px 9px 25px; /* Slightly reduced padding for a cleaner look */
+    font-size: 16px;   /* Adjusted font size for balance */
+    text-decoration: none; /* Ensure no underline or text decoration */
     position: absolute;
     bottom: 10px;
     right: 150px;
-    padding: 9px 25px 9px 25px;
+    display: inline-block; /* Ensures consistent block-like appearance */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Add subtle shadow for depth */
 }
+.custom-button:link, 
+.custom-button:visited, 
+.custom-button:hover, 
+.custom-button:active {
+    color: white; /* Maintain white text color */
+    text-decoration: none; /* Prevent underline on all states */
+}
+.custom-button1 {
+    background-color: #ff7f50;
+    color: white;
+    border: 1px solid #ff7f50;
+    padding: 6px 20px; /* Reduced padding for smaller size */
+    font-size: 14px;   /* Adjust font size for smaller appearance */
+    border-radius: 5px; /* Smooth rounded corners */
+    cursor: pointer; /* Change cursor on hover */
+    transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+.custom-button1:hover {
+    background-color: #ff5733; /* Slightly darker shade on hover */
+    color: #fff;
+    transform: scale(1.05); /* Subtle scaling effect */
+}
+
 .headings {
     text-align: center;
-    font-size: 2.5em!important;
-    font-family: "Titillium Web", sans-serif;
-    font-weight: bold!important;
+    font-size: 3em!important;
+    font-family: sans-serif;
     line-height: 1.22;
     margin-bottom: 24px;
     color: #333; /* A dark color for better readability */
 }
 
 .headings-h4 {
-    font-size: 24px !important;
-    /* font-family: "GT Walsheim Pro", Arial, sans-serif; */
-    font-family: "Titillium Web", sans-serif;
+    font-size: 1.5em !important;
+    font-family: sans-serif;
     font-weight: bold !important;
     line-height: 1.22;
     margin-bottom: 20px;
@@ -44,6 +68,13 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     margin-bottom: 20px;
     color: white;
 }
+.headings-option2
+{
+    font-size: 50px;
+    font-weight: 700;
+    color: #2a2a2a;
+    line-height: 72px;
+}
 .italic-headings
 {
     font-family: Inter;
@@ -56,9 +87,30 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .paragraph {
     font-size: 18px;
     font-family: "GT Walsheim Pro", Arial, sans-serif;
-    line-height: 1.6;
+    line-height: 30px;
     margin-bottom: 16px;
-    color: #666; /* Light gray for a professional look */
+    /* color: #666; */
+    color: #2a2a2a;
+}
+.paragraph-option2
+{
+    font-size: 18px;
+    margin: 7px;
+    line-height: 40px;
+    color: #2a2a2a;
+}
+.impt-point {
+    font-size: 20px;
+    color: #4e4e4e;
+    line-height: 24px;
+    font-weight: 100;
+}
+.impt-heading
+{
+    line-height: 60px;
+    font-size: 40px;
+    font-weight: 900;
+    color: #404040;
 }
 .course-roadmap-steps {
     display: flex;

@@ -9,17 +9,20 @@ import { SweetalertService } from 'src/app/core/services/sweetalert.service';
   styleUrls: ['./public-speaking.component.css']
 })
 export class PublicSpeakingComponent implements OnInit {
-  subject:string="PublicSpeaking";
+  selectedCourseOptions: string[] = [];
   selectedTeacher: AboutTeacher | null = null;
+  teacherDynamicList: AboutTeacher[] = [];
   chosenTeacherName?:string;
-  chosenTeacherEmail?:string;
-  testScore: string | null = sessionStorage.getItem('Test-Score');
+  subjectInfo: string = "PublicSpeaking";
+  options: string[] = ['Debate', 'Mathematics', 'Science', 'History'];
+
+  // Static teacher list
   teacherList:AboutTeacher[]=[
     {
       id:1,
       name:'Jasmeet',
       designation:'Public-Speaker',
-      email:'jasmeetbalyan007@gmail.com',
+      email:'',
       displayPicture:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
       introVideo:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
       selfDescription:'hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah',
@@ -28,7 +31,7 @@ export class PublicSpeakingComponent implements OnInit {
       id:1,
       name:'Tarannum',
       designation:'Public-Speaker',
-      email:'jasmeetbalyan007@gmail.com',
+      email:'',
       displayPicture:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
       introVideo:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
       selfDescription:'hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah',
@@ -37,13 +40,12 @@ export class PublicSpeakingComponent implements OnInit {
       id:1,
       name:'Shanu',
       designation:'Public-Speaker',
-      email:'tarannum@gmail.com',
+      email:'',
       displayPicture:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
       introVideo:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
       selfDescription:'hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah',
     }
   ]
-  teacherDynamicList: AboutTeacher[] = [];   //use this property instead of teacherList when backend work is done
 
   constructor(
     private alert: SweetalertService,
@@ -55,9 +57,9 @@ export class PublicSpeakingComponent implements OnInit {
   }
 
   fetchTeachers(): void {
-    this._service.getTeachersByCourse(this.subject).subscribe({
+    this._service.getTeachersByCourse(this.subjectInfo).subscribe({
       next: (response: AboutTeacher[]) => {
-        this.teacherDynamicList = response;
+        this.teacherDynamicList = response;  //this will be binded to template once backend is done
       },
       error: (error) => {
         console.error('Error fetching teachers:', error);
@@ -65,12 +67,23 @@ export class PublicSpeakingComponent implements OnInit {
     });
   }
 
-  isTestTaken(teacherName:string,teacherEmail:string): void {
+  addToSelection(option: string): void {
+    if (!this.selectedCourseOptions.includes(option)) {
+      this.selectedCourseOptions.push(option);
+    }
+  }
+
+  removeFromSelection(option: string): void {
+    const index = this.selectedCourseOptions.indexOf(option);
+    if (index > -1) {
+      this.selectedCourseOptions.splice(index, 1);
+    }
+  }
+
+  checkModal(teacherName:string): void {
     this.chosenTeacherName=teacherName;
-    this.chosenTeacherEmail=teacherEmail;
-    console.log(this.chosenTeacherEmail);
-    if (this.testScore === null) {
-      this.alert.showFailureToast();
+    if (this.selectedCourseOptions.length === 0) {
+      this.alert.showEmptyOptionsToast();
     }
   }
 

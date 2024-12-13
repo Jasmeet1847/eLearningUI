@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+ <body>
+    <div class="why-us-container">
+        <app-menubar></app-menubar>
+        <div class="why-us-container_child">
+            <section id="why-us" class="section-why-us">
+                <div class="why-us-header">
+                    <h1 class="headings">1:1 Classes</h1>
+                    <p class="impt-point" style="margin-top: 25px;">
+                        Experience the power of personalized learning with 1:1 classes that focus on your unique goals, pace, and progress.
+                    </p>
+                </div>
+                <div class="why-us-content">           
+                    <div class="why-us-text">
+                        <h4 class="headings-h4">
+                            Personalized Learning with Expert Instructors
+                        </h4>
+                        <p class="paragraph">
+                            Our experienced instructors provide one-on-one attention to ensure you're supported every step of the way. With flexible scheduling and customized lessons, 
+                            you can learn at your convenience while building confidence and mastery in your chosen subject.
+                        </p>
+                        <p class="paragraph">
+                            Each session is designed to help you achieve measurable progress, no matter your starting point. With a focus on practical application and deep understanding, 
+                            you'll see tangible improvements in your skills and knowledge.
+                        </p>
+                    </div>
+                    <div class="why-us-images">
+                        <img src="assets/images/Classes1-1.webp" alt="Image 1" class="why-us-image">
+                    </div>
+                </div>
+            </section>
+            <section id="group-sessions" class="section-group-sessions">
+                <h1 class="headings">Group Classes</h1>
+                <div class="group-sessions-text">
+                    <h1 class="headings-h4">
+                        Engaging Group Learning Experience
+                    </h1>
+                    <p class="paragraph">
+                        Join our interactive group classes for a collaborative learning experience with like-minded individuals. Benefit from expert guidance, diverse perspectives, and a supportive community. 
+                        Whether you're advancing your skills or starting fresh, our group sessions offer both structure and flexibility.
+                    </p>
+                </div>
+            </section>
+    
+            <section id="our-teachers" class="section_our-teachers container">
+                <h1 class="headings">Our Qualified Teacher's</h1>
+                <div class="our-teachers_row">
+                    <div class="teacher-card" *ngFor="let teacher of teachers">
+                        <div class="teacher-card-info">
+                          <div class="teacher-card-img">
+                            <img [src]="teacher.image" alt="{{teacher.name}}">
+                            <div class="teacher-card-name-role">
+                              <h5>{{teacher.name}}</h5>
+                              <p>{{teacher.role}}</p>
+                            </div>
+                            <div class="teacher-card-overlay">
+                              <h3>{{teacher.name}}</h3>
+                              <p>{{teacher.description}}</p>
+                              <div class="social-icons">
+                                <!-- Add social media icons here -->
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-google-plus"></i></a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                </div>
+            </section>
+        </div>
+    </div>
+ </body>
+
+

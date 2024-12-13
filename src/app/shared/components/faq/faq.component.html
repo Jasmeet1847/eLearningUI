@@ -1,0 +1,16 @@
+<div class="accordion container">
+    <h1 class="headings" style="margin-top: 20px; text-align: center;">FAQ'S</h1>
+    <div class="accordion-questions">
+        <div class="accordion-item" *ngFor="let item of accordionItems; let i = index">
+            <div class="accordion-button" [ngClass]="{ 'collapsed': !isOpen(i) }" (click)="toggleAccordion(i)" type="button">
+                {{ item.title }} <i class="fas fa-angle-down"></i>
+            </div>
+          <div class="accordion-collapse" *ngIf="isOpen(i)">
+            <div class="accordion-body border border-dark">
+              {{ item.content }}
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+  

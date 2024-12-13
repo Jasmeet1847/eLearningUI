@@ -1,132 +1,160 @@
-/* General container styling */
-.container-fluid {
-    padding-left: 15px;
-    padding-right: 15px;
+body{
+    font-family: Lato, sans-serif !important;
+    letter-spacing: inherit !important;
+    overflow: hidden;
 }
 
-/* Responsive flexbox for the main layout */
-.public-speaking {
-    flex-direction: column;
+.public-speaking-course__section {
+    display: flex;
+    height: 100vh;
 }
 
-@media (min-width: 768px) {
-    .public-speaking {
-        flex-direction: row;
-    }
-}
-
-/* Content section */
-.publicspeaking-content {
+.public-speaking-course__content {
+    margin-top: 50px;
     width: 100%;
-    max-width: 1200px;
-    padding: 20px;
+    height: calc(100vh - 50px);
+    overflow-y: auto;
 }
 
-/* Header section */
-.publicspeaking-header {
+.public-speaking-course__contentboard {
+    width: 100%;
+    min-height: 300px;
+    background-color: skyblue;
+    display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
 }
 
-@media (min-width: 768px) {
-    .publicspeaking-header {
-        flex-direction: row;
-        justify-content: space-between;
-    }
+.contentboard__header {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 20px;
 }
 
-.test-course {
+.contentboard__multiselectbox {
+    border: 2px dashed white;
+    position: relative;
+    color: white;
+    cursor: text;
+    width: 70%;
+    height: 100px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.multiselectbox__selectedoptions {
+    color: #F4F4F4;
+    cursor: pointer;
+    max-width: 200px;
+    padding: 3px 25px;
+    background: none;
+    border: 1px solid #F4F4F4;
+    border-radius: 32px;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+}
+
+.multiselectbox__availableoptions {
+    gap: 16px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 976px;
+    margin-top: 24px;
+    justify-content: center;
+}
+
+.option
+{
+    text-decoration: none !important;
+}
+
+.option-bundle {
+    color: #F4F4F4;
+    cursor: pointer;
+    padding: 3px 25px;
+    background: none;
+    border: 1px solid #F4F4F4;
+    border-radius: 32px;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+}
+
+.option-bundle:hover {
+    background-color: white;
+    color: blue;
+}
+
+.option-bundle:hover .option,
+.option-bundle:hover .add-option {
+    color: blue;
+}
+
+.option {
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.14;
+    color: white;
+    margin-right: 5px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.public-speaking-course__availableteachers
+{
     margin-top: 20px;
+    text-align: center;
 }
 
-.img-fluid {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Teacher cards */
-.available-teachers .teacher-card {
-    flex: 1 1 100%;
-    max-width: 100%;
+.public-speaking-course__availableteachers .teacher-card
+{
+    /* flex: 1 1 100%; */
+    max-width: 400px;
     margin: 10px 0;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s;
 }
 
-@media (min-width: 992px) {
-    .available-teachers .teacher-card {
-        flex: 1 1 30%;
-        max-width: 30%;
-    }
-}
-
-.teacher-card:hover {
-    transform: translateY(-10px);
+.availableteachers__teacherslist
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    padding: 5px;
 }
 
 .teacher-image {
-    width: 100%;
+    max-width: 350px;
     height: auto;
 }
 
 .card-body {
     padding: 20px;
-    text-align: center;
 }
 
 .teacher-name {
     font-size: 18px;
     margin-bottom: 10px;
-    font-weight: bold;
 }
 
 .teacher-qualification {
     font-size: 14px;
     margin-bottom: 20px;
-    color: #777;
+}
+.teacher-card:hover {
+    transform: translateY(-10px);
 }
 
-/* Button customization */
-.custom-button {
-    display: inline-block;
-    padding: 10px 20px;
-    font-size: 14px;
-    border-radius: 5px;
-    background-color: #007bff;
-    color: #fff;
-    text-decoration: none;
-    transition: background-color 0.3s;
-}
-
-.custom-button:hover {
-    background-color: #0056b3;
-}
-
-/* Responsive adjustments for small screens */
-@media (max-width: 576px) {
-    .available-teachers .teacher-card {
-        flex: 1 1 100%;
-        max-width: 100%;
-    }
-
-    .teacher-image {
-        width: 100%;
-        height: auto;
-    }
-
-    .custom-button {
-        padding: 8px 12px;
-        font-size: 12px;
-    }
-
-    .card-body {
-        padding: 15px;
-    }
-
-    .teacher-name {
-        font-size: 16px;
-    }
-
-    .teacher-qualification {
-        font-size: 12px;
+@media (min-width: 992px) {
+    .public-speaking-course__availableteachers .teacher-card {
+        max-width: 400px;
     }
 }

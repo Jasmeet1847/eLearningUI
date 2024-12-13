@@ -1,133 +1,119 @@
-<app-navbar></app-navbar>
-<body>
-    <div class="container-fluid p-0" id="landingPage" style="position: relative;">
-        <div class="container text-center border border-dark p-3 desktop-only content-box">
-        </div>
-        <div class="d-flex flex-column flex-md-row">
-            <div class="flex-fill position-relative">
-                <a class="btn btn-primary course-navigation-button" [routerLink]="['PublicSpeaking']">Public-Speaking</a>
-                <img class="img-fluid border-thick image-large" src="assets/images/PublicSpeaking.png" alt="Public-Speaking Course">
-            </div>
-            <div class="d-flex flex-column flex-md-row">
-                <div class="flex-fill d-flex align-items-start">
-                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
-                </div>
-                <div class="flex-fill d-flex align-items-start">
-                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
-                </div>
-            </div>
-            <div class="flex-fill position-relative">
-                <a class="btn btn-primary course-navigation-button" [routerLink]="['CrashCourse']">Crash-Course</a>
-                <img class="img-fluid border-thick image-large" src="assets/images/EnglishCrashCourse.png" alt="Shaman Woman">
-            </div>
-        </div>
-        <div class="d-flex flex-column flex-md-row">
-            <div class="flex-fill position-relative">
-                <a class="btn btn-primary course-navigation-button" [routerLink]="['FullStackCourse']">Programming-Courses</a>
-                <img class="img-fluid border-thick image-large" src="assets/images/ProgrammingCourse.png" alt="Shaman Woman">
-            </div>
-            <div class="d-flex flex-column flex-md-row">
-                <div class="flex-fill d-flex align-items-end">
-                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
-                </div>
-                <div class="flex-fill d-flex align-items-end">
-                    <img class="img-fluid border-thick image-small" src="assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif" alt="Programming">
-                </div>
-            </div>
-            <div class="flex-fill position-relative">
-                <a class="btn btn-primary course-navigation-button" [routerLink]="['ScienceCourse']">Science-Course</a>
-                <img class="img-fluid border-thick image-large" src="assets/images/ScienceCourse.png" alt="Shaman Woman">
-            </div>
-        </div>
-    </div>
-    <div class="container-fluid footer-top d-flex align-items-center" style="height: 450px;">
-        <div class="container-fluid footer-top">
-            <div class="content-width align-items-center">
-                <div class="column-content text-center">
-                    <p class="italic-headings">You set the goal. We'll mark the path.</p>
-                </div>
-                <hr class="dark-hr">
-                <div class="column-content">
-                    <p class="paragraph">Career progress isn't always linear. So when your industry evolves or your plans change, edX is the education destination that works as hard as you. Explore thousands of job-relevant online courses that empower you to ramp up, reroute, or start fresh. We'll be with you every step of the way.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="our-teachers container-fluid">
-        <div class="our-teachers-content text-center pt-3">
-          <p class="italic-headings">Our Teacher's</p>
-          <div class="position-relative">
-            <button (click)="prevSet()" class="nav-arrow prev-arrow">‹</button>
-            <div class="our-teachers-images d-flex">
-              <div class="teacher-card" *ngFor="let teacher of visibleTeachers">
-                <div class="teacher-card-info">
-                  <div class="teacher-card-img">
-                    <img [src]="teacher.image" alt="{{teacher.name}}">
-                    <div class="teacher-card-name-role">
-                      <h5>{{teacher.name}}</h5>
-                      <p>{{teacher.role}}</p>
-                    </div>
-                    <div class="teacher-card-overlay">
-                      <h3>{{teacher.name}}</h3>
-                      <p>{{teacher.description}}</p>
-                      <div class="social-icons">
-                        <!-- Add social media icons here -->
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                        <a href="#"><i class="fab fa-google-plus"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button (click)="nextSet()" class="nav-arrow next-arrow">›</button>
+<body class="container-fluid p-0">
+  <app-navbar></app-navbar>
+    <section class="courses">
+      <div class="courses__infoblock">
+      </div>
+      <div class="courses__list">
+          <div class="courses__course">
+              <a class="custom-button" [routerLink]="['PublicSpeaking']">Public-Speaking</a>
+              <img class="courses__image" src="assets/images/PublicSpeaking.png" alt="Public-Speaking Course">
           </div>
-        </div>
-    </div>
-    <!-- <div class="footer container-fluid text-center d-flex align-items-center justify-content-center">
-        <div class="footer-content">
-            <ul class="footer-content-menus">
-                <li>Home</li>
-                <li>Home</li>
-                <li>Home</li>
-                <li>Home</li>
-            </ul>
-            <hr class="footer-divider">
-            <div style="color: #3bcff0;">© 2024 Company, Inc</div>
-        </div>
-    </div> -->
-    <div class="testimonials container-fluid">
-      <div class="testimonials-content d-flex justify-content-around align-items-center p-5">
-        <div class="user-approved" style="max-width: 300px;">
-          <img class="img-fluid image-small" src="assets/images/UserApproved.png">
-        </div>
-        <div class="user-reviews">
-          <div class="review">
-            <p>We enrolled our son Liam into the communication skills program to improve his speaking skills. Within just a few weeks, we are already seeing an improvement in him. As parents, we are very satisfied with the PlanetSpark classes.</p>
-            <b>MRS DAISY FETCH<br>MOTHER OF LIAM FETCH<br>UNITED STATES OF AMERICA</b>
+          <div class="courses__infoblock1">
+              <h1 style="font-size: 30px; ">Investment in knowledge pays best interest</h1>
+              <span style="float: right;">-Benjamin franklin</span>            
           </div>
-          <div class="review">
-            <p>We enrolled our son Liam into the communication skills program to improve his speaking skills. Within just a few weeks, we are already seeing an improvement in him. As parents, we are very satisfied with the PlanetSpark classes.</p>
-            <b>MRS SHYAAM FETCH<br>MOTHER OF LIAM FETCH<br>UNITED STATES OF AMERICA</b>
+          <div class="courses__course">
+              <a class="custom-button" [routerLink]="['CrashCourse']">Crash-Course</a>
+              <img class="courses__image" src="assets/images/EnglishCrashCourse.png">
           </div>
-          <div class="review">
-            <p>We enrolled our son Liam into the communication skills program to improve his speaking skills. Within just a few weeks, we are already seeing an improvement in him. As parents, we are very satisfied with the PlanetSpark classes.</p>
-            <b>MRS SNDAR FETCH<br>MOTHER OF LIAM FETCH<br>UNITED STATES OF AMERICA</b>
+      </div>
+      <div class="courses__list">
+          <div class="courses__course">
+              <a class="custom-button" [routerLink]="['FullStackCourse']">Programming</a>
+              <img class="courses__image" src="assets/images/ProgrammingCourse.png">
+          </div>
+          <div class="courses__infoblock2">
+            <div class="infoblock2_teachersinfo">
+              <div class="impt-heading">10+</div>
+              <div class="impt-point">Teachers</div>
+            </div>
+            <div class="infoblock2_teachersinfo">
+              <div class="impt-heading">40+</div>
+              <div class="impt-point">Students</div>
+            </div>
+            <div class="infoblock2_teachersinfo">
+              <div class="impt-heading">35+</div>
+              <div class="impt-point">Classes</div>
+            </div>               
+          </div>
+          <div class="courses__course">
+              <a class="custom-button" [routerLink]="['ScienceCourse']">Science/Maths</a>
+              <img class="courses__image" src="assets/images/ScienceCourse.png">
+          </div>
+      </div>
+    </section>
+    <section class="test">
+      <div class="test__content">
+        <h1 class="headings">Skill Test</h1>
+        <div class="test__info">
+          <div class="test__about">
+            <div class="headings-option2">
+              Your Gateway
+              <em style="color: #FCAF26; font-style: normal;"> into Learning</em>
+            </div>
+            <p class="paragraph-option2" style="margin: 10px;">
+              At Polestart, we believe that learning begins with empowering students to recognize their strengths, improve their skills, and build confidence in their unique abilities. 
+              Our approach focuses on fostering self-awareness, growth, and a positive impact on their lives, guiding them to bring out their best and excel in their learning journey.
+            </p>
+            <div class="test__button">
+              <button class="custom-button1" [routerLink]="['TakeTest']">Test</button>
+            </div>
+          </div>
+          <div class="test__img">
+            <img src="assets/images/SkillTest.jpg" style="max-width: 430px;">
           </div>
         </div>
       </div>
-    </div>
-    <div class="container-fluid">
-
-        <!-- Footer -->
-        <footer
-                class="text-center text-lg-start text-white"
-                style="background-color: #1c2331"
-                >
-          <section
-                   class="d-flex justify-content-between p-4"
-                   style="background-color: #6351ce"
-                   >
+    </section>
+    <section class="moto">
+      <div class="moto__content">
+            <div class="moto__column--content">
+                <div class="italic-headings">You set the goal. We'll mark the path.</div>
+            </div>
+            <hr class="dark-hr">
+            <div class="moto__column--content">
+                <div class="paragraph-option2">Career progress isn't always linear. 
+                  When your goals grow or your career path takes a turn, we're here to support you. Explore impactful, personalized courses that fuel your growth, adaptability, and success-every step of the way, we're with you.
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="reviews">
+      <div class="reviews__content--heading">
+        <div class="headings" style="padding-top: 20px;">Customer Reviews</div>
+        <div class="impt-point">
+          Empowering learners, inspiring success – see what our students and parents have to say!
+        </div>
+        <div class="reviews__content--container">
+          <div class="reviews__content--carousel">
+            <img [src]="reviewsCarousel[currentIndex].img" class="reviews__content--carouselimg" alt="Customer review image">
+            <div class="reviews__content--carouselcomments impt-point">
+              {{ reviewsCarousel[currentIndex].comment }}<br>
+              <small style="font-style: normal; color: black;">{{ reviewsCarousel[currentIndex].name }}</small>
+            </div>
+          </div>
+          <div class="reviews__content--carouselresponsive">
+            <img [src]="reviewsCarousel[currentIndex].img" class="reviews__content--carouselimg" alt="Customer review image">
+            <div class="carouselresponsive__overlay">
+              <div>
+                {{reviewsCarousel[currentIndex].comment}}
+              </div>
+            </div>
+          </div> 
+          <!-- Dots for navigation -->
+          <div class="reviews__dots">
+            <span *ngFor="let review of reviewsCarousel; let i = index"
+                  class="dot"
+                  [class.active]="i === currentIndex"
+                  (click)="goToReview(i)">
+            </span>
+          </div>
+        </div>        
+      </div>
+    </section>
+    <section class="footer">
+      <footer class="text-center text-lg-start text-white" style="background-color: #1c2331">
+          <section class="d-flex justify-content-between p-4" style="background-color: #6351ce">
             <div class="me-5">
               <span>Get connected with us on social networks:</span>
             </div>
@@ -178,7 +164,7 @@
                         />
                     <div class="submit-query d-flex align-items-center">
                         <textarea placeholder="Enter Query..." rows="2"></textarea>
-                        <a class="btn btn-primary">Submit</a>
+                        <a class="custom-button1">Submit</a>
                     </div>
                   </div>
                 <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
@@ -206,11 +192,7 @@
                >MDBootstrap.com</a
               >
           </div>
-          <!-- Copyright -->
-        </footer>
-        <!-- Footer -->
-      
-      </div>
-      
+      </footer>     
+    </section>  
 </body>
 

@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { AboutTeacher } from '../interfaces/about-teacher';
-import { BooksessionModal } from '../interfaces/booksession-modal';
 import { HttpClient } from '@angular/common/http';
+import { BooksessionModal } from '../interfaces/UserDetails ';
 
 @Injectable({
   providedIn: 'root'

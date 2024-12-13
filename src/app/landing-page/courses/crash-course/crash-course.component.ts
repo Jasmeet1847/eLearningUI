@@ -13,7 +13,7 @@ export class CrashCourseComponent implements OnInit {
   selectedTeacher: AboutTeacher | null = null;
   teacherDynamicList: AboutTeacher[] = [];
   chosenTeacherName?:string;
-  subject: string = "CrashCourse";
+  subjectInfo: string = "CrashCourse";
   options: string[] = ['Debate', 'Mathematics', 'Science', 'History'];
 
   // Static teacher list
@@ -57,7 +57,7 @@ export class CrashCourseComponent implements OnInit {
   }
 
   fetchTeachers(): void {
-    this._service.getTeachersByCourse(this.subject).subscribe({
+    this._service.getTeachersByCourse(this.subjectInfo).subscribe({
       next: (response: AboutTeacher[]) => {
         this.teacherDynamicList = response;  //this will be binded to template once backend is done
       },
