@@ -27,6 +27,37 @@ body{
     position: relative;
 }
 
+.courses__infoblock1
+{
+    font-size: 3em !important;
+    font-family: sans-serif;
+    line-height: 1.22;
+    background-color: #2F4050;
+    color: #ff7f50;
+    height: 133px;
+    width: 680px;
+    position: relative;
+    text-align: center;
+    padding: 6px 20px 20px 20px;
+    overflow: hidden;
+}
+.quote-text {
+    font-size: 22px;
+    font-weight: 500;
+    color:white;
+    margin: 2px 0;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .quote-author {
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 400;
+    color:white;
+    display: block;
+    text-align: right;
+    animation: fadeIn 1.5s ease-in-out;
+  }
 .courses__infoblock2{
     position: absolute;
     left: 50%;

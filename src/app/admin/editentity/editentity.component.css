@@ -1,0 +1,27 @@
+.form-group-div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group-div label {
+    width: 120px; /* Set a fixed width for labels */
+    text-align: right; /* Align text to the right */
+    margin-right: 37px; /* Add spacing between the label and input */
+    font-weight: bold; /* Optional: Make the label text bold */
+}
+.input-field
+{
+    width: 100%; /* Ensures the inputs span the full width of their container */
+    height: 40px; /* Set a uniform height */
+    padding: 5px 10px; /* Add padding for better readability */
+    font-size: 14px; /* Set a standard font size */
+    box-sizing: border-box; /* Include padding in the element's total width/height */
+}
+.cross-icon
+{
+    color: white;
+    background-color: transparent;
+    border: none;
+    font-size: 1.5rem;
+}

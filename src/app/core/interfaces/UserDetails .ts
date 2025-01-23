@@ -30,4 +30,19 @@ export interface testInfo{
     testScore:number,
     testSubject:string
 }
-  
+
+export interface TempTestRegister
+{
+    fullname:string,
+    email:string,
+    dob:string,
+    contact:string,
+    subject:string,
+}
+
+export interface UpdatePassword
+{
+    currentPassword: string,
+    newPassword: string,
+    confirmPassword: string,
+}

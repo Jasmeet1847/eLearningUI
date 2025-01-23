@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AboutTeacher } from 'src/app/core/interfaces/about-teacher';
+import { Teacher } from 'src/app/core/interfaces/Teacher';
 
 @Component({
   selector: 'app-know-teacher',
@@ -8,7 +9,7 @@ import { AboutTeacher } from 'src/app/core/interfaces/about-teacher';
 })
 export class KnowTeacherComponent implements OnInit
 {
-  @Input() teacher: AboutTeacher | null = null;
+  @Input() teacher: Teacher | null = null;
   ngOnInit(): void {
   }
 

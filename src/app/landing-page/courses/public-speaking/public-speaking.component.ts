@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { AboutTeacher } from 'src/app/core/interfaces/about-teacher';
+import { Teacher } from 'src/app/core/interfaces/Teacher';
 import { CourseService } from 'src/app/core/services/course.service';
+import { LoadingService } from 'src/app/core/services/loading.service';
 import { SweetalertService } from 'src/app/core/services/sweetalert.service';
+import { TokenService } from 'src/app/core/services/token.service';
 
 @Component({
   selector: 'app-public-speaking',
@@ -9,60 +12,45 @@ import { SweetalertService } from 'src/app/core/services/sweetalert.service';
   styleUrls: ['./public-speaking.component.css']
 })
 export class PublicSpeakingComponent implements OnInit {
+  userRole!:string;
   selectedCourseOptions: string[] = [];
-  selectedTeacher: AboutTeacher | null = null;
-  teacherDynamicList: AboutTeacher[] = [];
+  selectedTeacher: Teacher | null = null;
+  teacherDynamicList: Teacher[] = [];
   chosenTeacherName?:string;
   subjectInfo: string = "PublicSpeaking";
   options: string[] = ['Debate', 'Mathematics', 'Science', 'History'];
 
-  // Static teacher list
-  teacherList:AboutTeacher[]=[
-    {
-      id:1,
-      name:'Jasmeet',
-      designation:'Public-Speaker',
-      email:'',
-      displayPicture:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
-      introVideo:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
-      selfDescription:'hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah',
-    },
-    {
-      id:1,
-      name:'Tarannum',
-      designation:'Public-Speaker',
-      email:'',
-      displayPicture:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
-      introVideo:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
-      selfDescription:'hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah',
-    },
-    {
-      id:1,
-      name:'Shanu',
-      designation:'Public-Speaker',
-      email:'',
-      displayPicture:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
-      introVideo:'assets/images/programming-background-with-person-working-with-codes-computer_23-2150010136.avif',
-      selfDescription:'hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah hi guys i am blah blah blah',
-    }
-  ]
-
   constructor(
     private alert: SweetalertService,
-    private _service: CourseService
+    private _service: CourseService,
+    private _token:TokenService,
+    private _loader:LoadingService
   ) {}
 
   ngOnInit(): void {
     this.fetchTeachers();
+    this.userRole = this._token.getUserRole() ?? 'Unknown Role';
+    console.log(this.userRole,'from p');
   }
 
   fetchTeachers(): void {
-    this._service.getTeachersByCourse(this.subjectInfo).subscribe({
-      next: (response: AboutTeacher[]) => {
-        this.teacherDynamicList = response;  //this will be binded to template once backend is done
+    const baseUrl = 'https://localhost:7169';
+    this._loader.loadingOn();
+    this._service.getTeachersBySubject(this.subjectInfo).subscribe({
+      next: (response: Teacher[]) => {
+        if (response && response.length > 0) {
+          this.teacherDynamicList = response.map(teacher => ({
+            ...teacher,
+            displayPicture: `${baseUrl}${teacher.displayPicture}`
+          }));
+        } else {
+          console.warn('No teachers found for the selected subject.');
+          this.teacherDynamicList = [];
+        }
+        this._loader.loadingOff();
       },
       error: (error) => {
-        console.error('Error fetching teachers:', error);
+        this._loader.loadingOff();
       }
     });
   }
@@ -87,7 +75,7 @@ export class PublicSpeakingComponent implements OnInit {
     }
   }
 
-  knowTeacher(teacher: AboutTeacher): void {
+  knowTeacher(teacher: Teacher): void {
     this.selectedTeacher = teacher;
   }
 }

@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { AboutTeacher } from 'src/app/core/interfaces/about-teacher';
+import { Teacher } from 'src/app/core/interfaces/Teacher';
 import { CourseService } from 'src/app/core/services/course.service';
+import { LoadingService } from 'src/app/core/services/loading.service';
 import { SweetalertService } from 'src/app/core/services/sweetalert.service';
+import { TokenService } from 'src/app/core/services/token.service';
 
 @Component({
   selector: 'app-crash-course',
@@ -9,9 +12,10 @@ import { SweetalertService } from 'src/app/core/services/sweetalert.service';
   styleUrls: ['./crash-course.component.css']
 })
 export class CrashCourseComponent implements OnInit {
+  userRole!:string;
   selectedCourseOptions: string[] = [];
-  selectedTeacher: AboutTeacher | null = null;
-  teacherDynamicList: AboutTeacher[] = [];
+  selectedTeacher: Teacher | null = null;
+  teacherDynamicList: Teacher[] = [];
   chosenTeacherName?:string;
   subjectInfo: string = "CrashCourse";
   options: string[] = ['Debate', 'Mathematics', 'Science', 'History'];
@@ -49,20 +53,34 @@ export class CrashCourseComponent implements OnInit {
 
   constructor(
     private alert: SweetalertService,
-    private _service: CourseService
+    private _service: CourseService,
+    private _token:TokenService,
+    private _loader:LoadingService
   ) {}
 
   ngOnInit(): void {
     this.fetchTeachers();
+    this.userRole = this._token.getUserRole() ?? 'Unknown Role';
   }
 
   fetchTeachers(): void {
-    this._service.getTeachersByCourse(this.subjectInfo).subscribe({
-      next: (response: AboutTeacher[]) => {
-        this.teacherDynamicList = response;  //this will be binded to template once backend is done
+    const baseUrl = 'https://localhost:7169';
+    this._loader.loadingOn();
+    this._service.getTeachersBySubject(this.subjectInfo).subscribe({
+      next: (response: Teacher[]) => {
+        if (response && response.length > 0) {
+          this.teacherDynamicList = response.map(teacher => ({
+            ...teacher,
+            displayPicture: `${baseUrl}${teacher.displayPicture}`
+          }));
+        } else {
+          console.warn('No teachers found for the selected subject.');
+          this.teacherDynamicList = [];
+        }
+        this._loader.loadingOff();
       },
       error: (error) => {
-        console.error('Error fetching teachers:', error);
+        this._loader.loadingOff();
       }
     });
   }
@@ -87,7 +105,7 @@ export class CrashCourseComponent implements OnInit {
     }
   }
 
-  knowTeacher(teacher: AboutTeacher): void {
+  knowTeacher(teacher: Teacher): void {
     this.selectedTeacher = teacher;
   }
 }

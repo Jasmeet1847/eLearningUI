@@ -1,6 +1,6 @@
 
 <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
-        <div class="container-fluid">
+        <div *ngIf="userRole==='' || userRole===null || userRole==='Unknown Role' ; else LoggedInUser" class="container-fluid">
             <a class="navbar-brand" href="#">Navbar</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -19,17 +19,44 @@
                 </form>
             </div>
         </div>
+        <ng-template #LoggedInUser class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <form class="form-inline ml-auto">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle profile-btn" type="button" id="userProfile" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          <img src="assets/images/UserAvatar.jpg" class="profile-avatar"/>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-start custom-dropdown" aria-labelledby="userProfile">
+                            <a class="dropdown-item">
+                                <div>Hi, {{userName}}</div>
+                            </a>
+                            <a class="dropdown-item" (click)="LogOut()">
+                              <i class="fas fa-sign-out-alt"></i> Log Out
+                            </a>
+                            <a class="dropdown-item" [routerLink]="['/UpdateProfile']">
+                              <i class="fas fa-user-edit"></i> Update Profile
+                            </a>
+                        </div>                          
+                    </div>
+                      
+                </form>
+            </div>
+        </ng-template>
 </nav>
 <div class="modal" id="joinModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" style="max-width: none; width: 600px;" role="document">
         <div class="modal-content" style="height: 100%;">
             <div class="modal-body d-flex p-0">
-                <div class="content-about text-white p-4" style="background-color: rgb(0, 35, 51); flex: 1;">
+                <div class="content-about text-white p-4" style="background-color: rgb(0, 35, 51); flex: 0.4;">
                     <h3>Hi, Ready to learn?</h3>
                     <hr class="border-white">
                     <p class="mt-2">Explore your creativity with thousands of inspiring classes in design, illustration, photography, and more.</p>
                 </div>
-                <div class="content-login p-4" style="flex: 1;">
+                <div class="content-login p-4" style="flex: 0.6;">
                     <div class="modal-header p-0 border-0">
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
@@ -37,14 +64,14 @@
                     </div>
                     <form [formGroup]="loginUsingEmail">
                         <div class="form-group row">
-                            <div class="col-sm-10">
+                            <div class="col-sm-11">
                                 <input type="email" class="form-control" id="userEmail" formControlName="Email" placeholder="Email">
                                 <div *ngIf="loginUsingEmail.get('Email')?.invalid && (loginUsingEmail.get('Email')?.touched || isSubmitted)" class="text-danger">
                                     <small *ngIf="loginUsingEmail.get('Email')?.errors?.['required']">Email is required.</small>
                                     <small *ngIf="loginUsingEmail.get('Email')?.errors?.['email']">Invalid email format.</small>
                                 </div>
                             </div>
-                            <div class="col-sm-10 mt-2">
+                            <div class="col-sm-11 mt-2">
                                 <input type="password" class="form-control" id="userPassword" formControlName="Password" placeholder="Password">
                                 <div *ngIf="loginUsingEmail.get('Password')?.touched || isSubmitted" class="text-danger">
                                     <small *ngIf="loginUsingEmail.get('Password')?.errors?.['required']">Password is required.</small>                                </div>

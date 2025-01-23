@@ -6,8 +6,7 @@ import { MenubarComponent } from '../components/menubar/menubar.component';
 import { RouterModule } from '@angular/router';
 import { MenubarWhyUsComponent } from '../components/menubar-why-us/menubar-why-us.component';
 import { FaqComponent } from '../components/faq/faq.component';
-import { LoadingIndicatorComponent } from '../components/loading-indicator/loading-indicator.component';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { UpdateProfileComponent } from '../components/update-profile/update-profile.component';
 
 
 
@@ -16,7 +15,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     NavbarComponent,
     MenubarComponent,
     MenubarWhyUsComponent,
-    FaqComponent
+    FaqComponent,
+    UpdateProfileComponent
   ],
   imports: [
     CommonModule,
@@ -26,7 +26,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
   ],
   exports: [
     NavbarComponent,
-    MenubarComponent
+    MenubarComponent,
+    FormsModule,
+    ReactiveFormsModule,
   ]
 })
 export class SharedModule { }

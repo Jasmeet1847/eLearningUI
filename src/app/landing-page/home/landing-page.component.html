@@ -1,26 +1,27 @@
 <body class="container-fluid p-0">
-  <app-navbar></app-navbar>
+  <app-navbar [userRole]="userRole"></app-navbar>
     <section class="courses">
       <div class="courses__infoblock">
       </div>
       <div class="courses__list">
           <div class="courses__course">
               <a class="custom-button" [routerLink]="['PublicSpeaking']">Public-Speaking</a>
-              <img class="courses__image" src="assets/images/PublicSpeaking.png" alt="Public-Speaking Course">
+              <img class="courses__image" src="assets/images/PublicSpeaking.jpg" alt="Public-Speaking Course">
           </div>
           <div class="courses__infoblock1">
-              <h1 style="font-size: 30px; ">Investment in knowledge pays best interest</h1>
-              <span style="float: right;">-Benjamin franklin</span>            
-          </div>
+            <div>Thought of the Day</div>
+            <p class="quote-text">{{ randomQuote.text }}</p>
+            <span class="quote-author">- {{ randomQuote.author }}</span>
+          </div>          
           <div class="courses__course">
               <a class="custom-button" [routerLink]="['CrashCourse']">Crash-Course</a>
-              <img class="courses__image" src="assets/images/EnglishCrashCourse.png">
+              <img class="courses__image" src="assets/images/EnglishCrashCourse.jpg">
           </div>
       </div>
       <div class="courses__list">
           <div class="courses__course">
               <a class="custom-button" [routerLink]="['FullStackCourse']">Programming</a>
-              <img class="courses__image" src="assets/images/ProgrammingCourse.png">
+              <img class="courses__image" src="assets/images/ProgrammingCourse.jpg">
           </div>
           <div class="courses__infoblock2">
             <div class="infoblock2_teachersinfo">
@@ -38,7 +39,7 @@
           </div>
           <div class="courses__course">
               <a class="custom-button" [routerLink]="['ScienceCourse']">Science/Maths</a>
-              <img class="courses__image" src="assets/images/ScienceCourse.png">
+              <img class="courses__image" src="assets/images/ScienceCourse.jpg">
           </div>
       </div>
     </section>
@@ -119,22 +120,10 @@
             </div>
             <div>
               <a href="" class="text-white me-4">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a href="" class="text-white me-4">
-                <i class="fab fa-twitter"></i>
-              </a>
-              <a href="" class="text-white me-4">
-                <i class="fab fa-google"></i>
-              </a>
-              <a href="" class="text-white me-4">
                 <i class="fab fa-instagram"></i>
               </a>
               <a href="" class="text-white me-4">
                 <i class="fab fa-linkedin"></i>
-              </a>
-              <a href="" class="text-white me-4">
-                <i class="fab fa-github"></i>
               </a>
             </div>
           </section>
@@ -150,9 +139,7 @@
                       style="width: 60px; background-color: #7c4dff; height: 2px"
                       />
                   <p>
-                    Here you can use rows and columns to organize your footer
-                    content. Lorem ipsum dolor sit amet, consectetur adipisicing
-                    elit.
+                    Transforming education by making learning accessible, engaging, and effective for everyone.
                   </p>
                 </div>
                 <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
@@ -174,24 +161,15 @@
                       class="mb-4 mt-0 d-inline-block mx-auto"
                       style="width: 60px; background-color: #7c4dff; height: 2px"
                       />
-                  <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p>
-                  <p><i class="fas fa-envelope mr-3"></i> info@example.com</p>
-                  <p><i class="fas fa-phone mr-3"></i> + 01 234 567 88</p>
-                  <p><i class="fas fa-print mr-3"></i> + 01 234 567 89</p>
+                  <!-- <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p> -->
+                  <p><i class="fas fa-envelope mr-3"></i> info&#64;gmail.com</p>
+                  <p><i class="fas fa-phone mr-3"></i> + 9588341956</p>
                 </div>
                 <!-- Grid column -->
               </div>
             </div>
           </section>
-          <div
-               class="text-center p-3"
-               style="background-color: rgba(0, 0, 0, 0.2)"
-               >
-            © 2020 Copyright:
-            <a class="text-white" href="https://mdbootstrap.com/"
-               >MDBootstrap.com</a
-              >
-          </div>
+          <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">© 2025</div>
       </footer>     
     </section>  
 </body>

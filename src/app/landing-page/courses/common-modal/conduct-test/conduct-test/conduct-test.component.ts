@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Question } from 'src/app/core/interfaces/question';
-import { testInfo } from 'src/app/core/interfaces/UserDetails ';
+import { testInfo,TempTestRegister } from 'src/app/core/interfaces/UserDetails ';
+import { CourseService } from 'src/app/core/services/course.service';
 import { QuestionService } from 'src/app/core/services/question.service';
 import { SweetalertService } from 'src/app/core/services/sweetalert.service';
 import Swal from 'sweetalert2';
@@ -24,7 +25,9 @@ export class ConductTestComponent {
     testScore:0,
     testSubject:''
   }
-  constructor(private fb:FormBuilder, private question:QuestionService, private alerts:SweetalertService, private router: Router) 
+  constructor(private fb:FormBuilder, private question:QuestionService, private alerts:SweetalertService, private router: Router,
+    private _db:CourseService
+  ) 
   { }
 
   ngOnInit(): void 
@@ -48,6 +51,7 @@ export class ConductTestComponent {
 
   testInfoForm()
   {
+    const studentInfo:TempTestRegister=this.testObj.value;
     if (this.testObj.invalid) {
       // Mark all controls as touched to trigger validation messages
       this.testObj.markAllAsTouched();
@@ -62,12 +66,12 @@ export class ConductTestComponent {
     this.studentAge = this.currentYear-parseInt(dobArray[0]);
     this.studentSubject = this.testObj.value['subject'];
     // load questions
-    this.loadQuestions(this.studentAge,this.studentSubject)
+    this.loadQuestions(this.studentAge,this.studentSubject);
+    this.SaveUserInfoToTempTable(studentInfo);
   }
 
   loadQuestions(studentAge:number,studentSubject:string)
   {
-    debugger;
     this.filteredQuestion=this.question.getQuestions(studentAge,studentSubject);
     if(this.filteredQuestion)
     {
@@ -92,7 +96,7 @@ export class ConductTestComponent {
      }
 
      //show alert
-     this.alerts.showToast();
+     this.alerts.showSuccessToast('Test has been submitted');
      //now save the score and show it in resepective course
      this.testInfo["testScore"]=score;
      this.testInfo["testSubject"]=this.studentSubject;
@@ -101,6 +105,20 @@ export class ConductTestComponent {
      setTimeout(() => {
       this.router.navigate(['']);
      }, 500);
+  }
+
+  SaveUserInfoToTempTable(studentInfo:TempTestRegister)
+  {
+     this._db.saveTestRegistrationDetails(studentInfo).subscribe({
+      next()
+      {
+
+      },
+      error(err)
+      {
+        
+      }
+     })
   }
 
   // Custom validator for 10-digit number

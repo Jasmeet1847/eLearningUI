@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, Input, input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuthenticatedResponse, LoginDetails } from 'src/app/core/interfaces/UserDetails ';
+import { TokenService } from 'src/app/core/services/token.service';
 import { UserDetailsService } from 'src/app/core/services/UserDetails.service';
 
 @Component({
@@ -10,9 +12,11 @@ import { UserDetailsService } from 'src/app/core/services/UserDetails.service';
 })
 export class NavbarComponent 
 {
+  @Input() userRole!: string;
+  userName:string="";
   loginUsingEmail!:FormGroup;
   isSubmitted:boolean=false;
-  constructor(private fb:FormBuilder, private _service:UserDetailsService)
+  constructor(private fb:FormBuilder, private _service:UserDetailsService,private _router:Router,private _token:TokenService)
   {
     
   }
@@ -26,9 +30,8 @@ export class NavbarComponent
       this._service.UserLogin(loginDetails).subscribe({
         next: (response: AuthenticatedResponse) => {
           const token = response.token;
-          localStorage.setItem("jwt", token); 
-          //this.invalidLogin = false; 
-          //this.router.navigate(["/"]);
+          this._token.saveToken(token);
+          this._router.navigate(["Dashboard"]);
         },
         error(err:string)
         {
@@ -39,10 +42,17 @@ export class NavbarComponent
   }
 
   ngOnInit(): void {
+    this.userName=this._token.getUserName()??'';
     this.loginUsingEmail = this.fb.group({
       Email: ['', [Validators.required, Validators.email]],
       Password: ['', Validators.required]
     });
+  }
+
+  LogOut()
+  {
+    this._token.clearToken();
+    this._router.navigate([""])
   }
 
 }

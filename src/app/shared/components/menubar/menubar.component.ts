@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { TokenService } from 'src/app/core/services/token.service';
 
 @Component({
   selector: 'app-menubar',
@@ -7,14 +8,20 @@ import { Component } from '@angular/core';
 })
 export class MenubarComponent 
 {
+  @Input() userRole!: string;
   isCoursesOpen = false;
   isWhyUsOpen = false;
   isMenuBarOpen = true;
   closedNavbar=false;
+  constructor(private _token:TokenService)
+  {
+
+  }
+  ngOnInit()
+  {
+  }
 
   toggleDropdown(menu: string) {
-    debugger;
-    console.log(menu);
     if (menu === 'courses') {
       this.isCoursesOpen = !this.isCoursesOpen;
       console.log(this.isCoursesOpen);

@@ -7,12 +7,12 @@ import Swal from 'sweetalert2';
 export class SweetalertService {
 
   constructor() { }
-  showToast(): void {
+  showSuccessToast(title:string): void {
     Swal.fire({
       toast: true,
       position: 'top-end',
       icon: 'success',
-      title: 'Test has been submitted',
+      title: `${title}`,
       showConfirmButton: false,
       timer: 3000,
       timerProgressBar: true,

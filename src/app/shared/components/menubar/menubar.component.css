@@ -30,6 +30,7 @@
 
 .nav-item {
     padding: 3px 0; /* Space around each nav item */
+    position: relative;
 }
 
 .nav-link {
@@ -38,6 +39,14 @@
     padding: 10px 0;
     transition: background-color 0.3s, color 0.3s;
 }
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 1px;
+    background-color: white;
+    margin: 0.5rem 0;
+    opacity: 0.7;
+  }
 
 .nav-item:hover .nav-link, 
 .dropdown-menu .dropdown-item:hover {

@@ -1,8 +1,8 @@
 <body>
-    <app-navbar></app-navbar>
+    <app-navbar [userRole]=userRole></app-navbar>
     <div class="science-maths-course">
         <section class="science-maths-course__section">
-            <app-menubar></app-menubar>
+            <app-menubar [userRole]=userRole></app-menubar>
             <div class="science-maths-course__content">
                 <div class="science-maths-course__contentboard">
                     <div class="contentboard__header">What do you want to learn today?</div>
@@ -26,12 +26,12 @@
                 <div class="science-maths-course__availableteachers">
                     <p class="availableteachers__heading headings-h4">Available Teachers</p>
                     <div class="availableteachers__teacherslist">
-                        <div class="teacher-card" *ngFor="let teacher of teacherList">
-                            <img class="teacher-image" [src]="teacher.introVideo" alt="Teacher image">
+                        <div class="teacher-card" *ngFor="let teacher of teacherDynamicList">
+                            <img class="teacher-image" [src]="teacher.displayPicture" alt="Teacher image">
                             <div class="card-body">
-                              <h5 class="teacher-name">{{ teacher.name }}</h5>
-                              <p class="teacher-qualification">{{ teacher.designation }}</p>
-                              <button class="custom-button1" style="margin-inline-end: 4px;" data-toggle="modal" data-target="#bookSessionModal" (click)="checkModal(teacher.name)">Book Session</button>
+                              <h5 class="teacher-name">{{ teacher.fullName }}</h5>
+                              <!-- <p class="teacher-qualification">{{ teacher.designation }}</p> -->
+                              <button class="custom-button1" style="margin-inline-end: 4px;" data-toggle="modal" data-target="#bookSessionModal" (click)="checkModal(teacher.fullName)">Book Session</button>
                               <button class="custom-button1" data-toggle="modal" data-target=".know-teacher-modal" (click)="knowTeacher(teacher);">Know Teacher</button>
                             </div>
                         </div>

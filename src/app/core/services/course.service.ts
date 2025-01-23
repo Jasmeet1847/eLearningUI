@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { AboutTeacher } from '../interfaces/about-teacher';
-import { HttpClient } from '@angular/common/http';
-import { BooksessionModal } from '../interfaces/UserDetails ';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { BooksessionModal, TempTestRegister } from '../interfaces/UserDetails ';
+import { Teacher } from '../interfaces/Teacher';
 
 @Injectable({
   providedIn: 'root'
@@ -10,6 +11,8 @@ import { BooksessionModal } from '../interfaces/UserDetails ';
 export class CourseService {
 
   bookSessionUrl:string='https://localhost:7169';
+  private getTeacherBySubjectUrl = 'https://localhost:7169/api/Teacher/GetTeachersBySubject';
+  private saveTestInfoUrl = 'https://localhost:7169/api/Student/SaveTestRegistrationDetails';
   constructor(private http:HttpClient) { }
   BookSession(demoObj:BooksessionModal)
   {
@@ -19,8 +22,15 @@ export class CourseService {
   });
   
   }
-  getTeachersByCourse(subject:string):Observable<AboutTeacher[]>
+  getTeachersBySubject(subject:string):Observable<Teacher[]>
   {
-    return of([]);
+    const url = `${this.getTeacherBySubjectUrl}/${subject}`;
+    return this.http.get<Teacher[]>(url);
+  }
+  saveTestRegistrationDetails(studentInfo:TempTestRegister):Observable<any>
+  {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.saveTestInfoUrl, studentInfo, { headers });
+
   }
 }

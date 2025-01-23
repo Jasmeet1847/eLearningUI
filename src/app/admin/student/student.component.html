@@ -1,0 +1,41 @@
+<div class="table-container">
+    <h1 style="text-align: center;">Student's List</h1>
+    <table class="teacher-table">
+      <thead>
+        <tr>
+          <th>FullName</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Subject</th>
+          <th>Dob</th>
+          <th>Address</th>
+          <th>Payment Plan</th>
+          <th>IsPayment</th>
+          <th>Teacher Assigned</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of studentList">
+          <td>{{ student.fullName }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.contact }}</td>
+          <td>{{ student.course }}</td>
+          <td>{{ student.dob }}</td>
+          <td>{{ student.address }}</td>
+          <td>{{ student.paymentPlan }}</td>
+          <td>{{ student.isPayment }}</td>
+          <td>{{ student.teacherId }}</td>
+          <td>
+            <button (click)="onEdit(student)">
+              <i class="fa fa-edit"></i> <!-- FontAwesome Edit Icon -->
+            </button>
+            <button (click)="onDelete(student.id)">
+              <i class="fa fa-trash"></i> <!-- FontAwesome Delete Icon -->
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <app-editentity [updateStudent]="updateStudent"></app-editentity>

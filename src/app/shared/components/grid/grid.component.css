@@ -1,0 +1,10 @@
+:host {
+    display: block;
+    margin: 20px 0;
+  }
+/* Add this CSS to ensure proper height for the grid */
+.ag-theme-alpine {
+    width: 100%;
+    height: 400px; /* Adjust this value to suit your layout */
+  }
+  

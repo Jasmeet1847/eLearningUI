@@ -1,0 +1,75 @@
+<body class="container-fluid p-0">
+    <app-navbar></app-navbar>
+    <div class="updatepage d-flex align-items-center justify-content-center vh-100">
+      <div class="updatepage__content text-center">
+        <!-- Upper Boxes -->
+        <div class="updatepage__boxes d-flex justify-content-center gap-4 mb-4">
+          <!-- Update Profile Picture Box -->
+          <div 
+            class="upperboxes__box p-4 shadow rounded text-center" 
+            (click)="onBoxClick('UpdateProfile')">
+            <div class="updateprofilepic">
+              <img src="assets/images/UserAvatar.jpg" class="profile-avatar"/>
+              <p>Update Profile Picture</p>
+            </div>
+          </div>
+          <!-- Update Intro Video Box -->
+          <div 
+            class="upperboxes__box p-4 shadow rounded text-center" 
+            (click)="onBoxClick('UpdateIntroVideo')">
+            <div class="updateintrovideo">
+              <i class="fa-solid fa-video" style="font-size: 60px;color: white;"></i>
+              <p>Update Intro Video</p>
+            </div>
+          </div>
+        </div>
+        <!-- Lower Box -->
+        <div class="updatepage__boxes">
+          <div 
+            class="upperboxes__box p-4 shadow rounded text-center" 
+            (click)="onBoxClick('UpdatePassword')">
+            <div class="updatepassword">
+              <i class='fas fa-lock' style='font-size:60px;color: white;'></i>
+              <p>Update Password</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+
+  <div class="modal fade show" tabindex="-1" [ngClass]="{ 'd-block': activeModal }" *ngIf="activeModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">{{ activeModal === 'UpdateProfile'? 'Update Profile Picture': activeModal === 'UpdateIntroVideo'? 'Update Intro Video': 'Update Password' }}
+            </h5>
+            <button type="button" class="btn-close" (click)="closeModal()"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Profile Modal Form -->
+            <form *ngIf="activeModal === 'UpdateProfile'" [formGroup]="modalsForm.get('profile')?.value">
+              <input type="file" formControlName="profilePicture" class="form-control"/>
+            </form>
+    
+            <!-- Intro Video Modal Form -->
+            <form *ngIf="activeModal === 'UpdateIntroVideo'" [formGroup]="modalsForm.get('introVideo')?.value">
+              <input type="text" placeholder="Enter video link" formControlName="videoLink" class="form-control"/>
+            </form>
+    
+            <!-- Password Modal Form -->
+            <form *ngIf="activeModal === 'UpdatePassword' && modalsForm.get('UpdatePassword')" [formGroup]="updatePasswordForm">
+              <input type="password" placeholder="Current Password" formControlName="currentPassword"class="form-control mb-2"/>
+              <input type="password" placeholder="New Password" formControlName="newPassword" class="form-control mb-2"/>
+              <input type="password" placeholder="Confirm Password" formControlName="confirmPassword" class="form-control"/>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" (click)="saveChanges()">Save</button>
+            <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+  </div>
+  

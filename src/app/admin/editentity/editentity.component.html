@@ -1,0 +1,222 @@
+<div *ngIf="isShowTeacherModal" class="modal-dialog modal-dialog-centered" 
+     style="max-width: 600px; width: 600px; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050;" 
+     role="document">
+    <div class="modal-content" style="height: 100%;bottom: 100px;">
+      <div class="modal-body p-0">
+        <div class="row no-gutters">
+          <div class="col-12 text-white p-4" style="background-color: rgb(0, 35, 51);">
+            <form [formGroup]="AddTeacherForm">
+              <div class="form-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Update Teacher</h3>
+                <button type="button" class="close cross-icon" data-dismiss="modal" aria-label="Close" (click)="CloseModal('Teacher');">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <hr class="border-white">
+              <div class="form-group">
+                <div class="col-sm-12 mt-2">
+                      <div class="form-group-div">
+                        <label style="margin-right: 15px;">Name:</label>
+                        <input type="text" class="form-control input-field" id="FullName" formControlName="FullName" name="FullName" placeholder="FullName">
+                      </div>
+                      <div *ngIf="AddTeacherForm.get('FullName')?.invalid && (AddTeacherForm.get('FullName')?.touched || isSubmitted)" class="text-danger">
+                        <small *ngIf="AddTeacherForm.get('FullName')?.errors?.['required']">Name is required.</small>
+                      </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label style="margin-right: 18px;">Email:</label>
+                    <input type="email" class="form-control input-field" id="Email" formControlName="Email" name="Email" placeholder="Email">
+                  </div>
+                  <div *ngIf="AddTeacherForm.get('Email')?.invalid && (AddTeacherForm.get('Email')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddTeacherForm.get('Email')?.errors?.['required']">Email is required.</small>
+                    <small *ngIf="AddTeacherForm.get('Email')?.errors?.['email']">Invalid email format.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label style="margin-right: 5px;">Contact:</label>
+                    <input type="text" class="form-control input-field" id="Contact" formControlName="Contact" name="Contact" placeholder="Contact">
+                  </div>
+                  <div *ngIf="AddTeacherForm.get('Contact')?.invalid && (AddTeacherForm.get('Contact')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddTeacherForm.get('Contact')?.errors?.['required']">Contact is required.</small>
+                    <small *ngIf="AddTeacherForm.get('Contact')?.errors?.['tenDigit']">Contact must be exactly 10 digits.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label class="mr-2">Subject:</label>
+                    <select class="form-control input-field" id="Subject" formControlName="Subject" name="Subject" placeholder="Subject">
+                      <option selected disabled [value]="updateTeacher?.subject">{{ updateTeacher?.subject||'' }}</option>
+                      <option value="PublicSpeaking">Public Speaking</option>
+                      <option value="Programming">Programming</option>
+                      <option value="Science">Science</option>
+                      <option value="Maths">Maths</option>
+                    </select>
+                  </div>
+                  <div *ngIf="AddTeacherForm.get('Subject')?.invalid && (AddTeacherForm.get('Subject')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddTeacherForm.get('Subject')?.errors?.['required']">Subject is required.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label class="mr-2">Highest Qualif:</label>
+                    <select class="form-control input-field" id="HighestQualification" formControlName="HighestQualification" name="HighestQualification">
+                      <option selected disabled value="">Highest Qualification</option>
+                      <option value="UnderGraduation">Under Grad.</option>
+                      <option value="PostGraduation">Post Grad.</option>
+                      <option value="PHD">PHD</option>
+                    </select>
+                  </div>
+                  <div *ngIf="AddTeacherForm.get('HighestQualification')?.invalid && (AddTeacherForm.get('HighestQualification')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddTeacherForm.get('HighestQualification')?.errors?.['required']">Highest Qualification is required.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label class="mr-2">Teacher Level:</label>
+                    <select class="form-control input-field" id="Level" formControlName="Level" name="Level">
+                      <option selected disabled value="">Teacher Level</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                    </select>
+                  </div>
+                  <div *ngIf="AddTeacherForm.get('TeacherLevel')?.invalid && (AddTeacherForm.get('TeacherLevel')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddTeacherForm.get('TeacherLevel')?.errors?.['required']">TeacherLevel is required.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label class="mr-2">Address:</label>
+                    <input type="text" class="form-control input-field" id="Address" formControlName="Address" name="Address" placeholder="Address">
+                  </div>
+                  <div *ngIf="AddTeacherForm.get('Address')?.invalid && (AddTeacherForm.get('Address')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddTeacherForm.get('Address')?.errors?.['required']">Address is required.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <button class="btn btn-primary social-btn mt-2 w-100" (click)="updateTeacher && updatedTeacher(updateTeacher)">Update</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div *ngIf="isShowStudentModal" class="modal-dialog modal-dialog-centered" style="max-width: none; width: 600px;" role="document">
+    <div class="modal-content" style="height: 100%;bottom: 100px;">
+      <div class="modal-body p-0">
+        <div class="row no-gutters">
+          <div class="col-12 text-white p-4" style="background-color: rgb(0, 35, 51);">
+            <form [formGroup]="AddStudentForm">
+              <div class="form-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Add Student</h3>
+                <button type="button" class="close cross-icon" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <hr class="border-white">
+              <div class="form-group">
+                <div class="col-sm-12 mt-2">
+                      <div class="form-group-div">
+                        <label style="margin-right: 15px;">Name:</label>
+                        <input type="text" class="form-control input-field" id="FullName" formControlName="FullName" name="FullName" placeholder="FullName">
+                      </div>
+                      <div *ngIf="AddStudentForm.get('FullName')?.invalid && (AddStudentForm.get('FullName')?.touched || isSubmitted)" class="text-danger">
+                        <small *ngIf="AddStudentForm.get('FullName')?.errors?.['required']">Name is required.</small>
+                      </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label style="margin-right: 18px;">Email:</label>
+                    <input type="email" class="form-control input-field" id="Email" formControlName="Email" name="Email" placeholder="Email">
+                  </div>
+                  <div *ngIf="AddStudentForm.get('Email')?.invalid && (AddStudentForm.get('Email')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddStudentForm.get('Email')?.errors?.['required']">Email is required.</small>
+                    <small *ngIf="AddStudentForm.get('Email')?.errors?.['email']">Invalid email format.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label style="margin-right: 5px;">Contact:</label>
+                    <input type="text" class="form-control input-field" id="Contact" formControlName="Contact" name="Contact" placeholder="Contact">
+                  </div>
+                  <div *ngIf="AddStudentForm.get('Contact')?.invalid && (AddStudentForm.get('Contact')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddStudentForm.get('Contact')?.errors?.['required']">Contact is required.</small>
+                    <small *ngIf="AddStudentForm.get('Contact')?.errors?.['tenDigit']">Contact must be exactly 10 digits.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label class="mr-2">Subject:</label>
+                    <select class="form-control input-field" id="Subject" formControlName="Subject" name="Subject" placeholder="Subject">
+                      <option selected disabled value="">Choose Subject</option>
+                      <option value="PublicSpeaking">Public Speaking</option>
+                      <option value="Programming">Programming</option>
+                      <option value="Science">Science</option>
+                      <option value="Maths">Maths</option>
+                    </select>
+                  </div>
+                  <div *ngIf="AddStudentForm.get('Subject')?.invalid && (AddStudentForm.get('Subject')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddStudentForm.get('Subject')?.errors?.['required']">Subject is required.</small>
+                  </div>
+                </div>
+                <div class="col-sm-12 mt-2">
+                    <div class="form-group-div">
+                      <label class="mr-2">Dob:</label>
+                      <input type="date" class="input-field" id="Dob" formControlName="Dob" name="Dob">
+                    </div>
+                    <div *ngIf="AddStudentForm.get('Dob')?.invalid && (AddStudentForm.get('Dob')?.touched || isSubmitted)" class="text-danger">
+                      <small *ngIf="AddStudentForm.get('Dob')?.errors?.['required']">Dob is required.</small>
+                    </div>
+                  </div>
+                <div class="col-sm-12 mt-2">
+                  <div class="form-group-div">
+                    <label class="mr-2">Address:</label>
+                    <input type="text" class="form-control input-field" id="Address" formControlName="Address" name="Address" placeholder="Address">
+                  </div>
+                  <div *ngIf="AddStudentForm.get('Address')?.invalid && (AddStudentForm.get('Address')?.touched || isSubmitted)" class="text-danger">
+                    <small *ngIf="AddStudentForm.get('Address')?.errors?.['required']">Address is required.</small>
+                  </div>
+                </div>
+                <!-- <div class="col-sm-12 mt-2">
+                    <div class="form-group-div">
+                      <label class="mr-2">Assign Teacher:</label>
+                      <select class="form-control input-field" id="TeacherId" formControlName="TeacherId" name="TeacherId">
+                        <option selected disabled value="">Assign Teacher</option>
+                        <option *ngFor="let teacher of teachersList" [value]="teacher.id">
+                          {{teacher.fullName}}
+                        </option>
+                      </select>
+                    </div>
+                    <div *ngIf="AddStudentForm.get('TeacherId')?.invalid && (AddStudentForm.get('TeacherId')?.touched || isSubmitted)" class="text-danger">
+                      <small *ngIf="AddStudentForm.get('TeacherId')?.errors?.['required']">AssignTeacher is required.</small>
+                    </div>
+                </div> -->
+                <div class="col-sm-12 mt-2">
+                    <div class="form-group-div">
+                      <label class="mr-2">Payment Plan:</label>
+                      <select class="form-control input-field" id="PaymentPlan" formControlName="PaymentPlan" name="PaymentPlan">
+                        <option selected disabled value="">Payment Plan</option>
+                        <option value="Weekely">Weekely</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                      </select>
+                    </div>
+                    <div *ngIf="AddStudentForm.get('PaymentPlan')?.invalid && (AddStudentForm.get('PaymentPlan')?.touched || isSubmitted)" class="text-danger">
+                      <small *ngIf="AddStudentForm.get('PaymentPlan')?.errors?.['required']">PaymentPlan is required.</small>
+                    </div>
+                  </div>
+                <div class="col-sm-12 mt-2">
+                  <button class="btn btn-primary social-btn mt-2 w-100">Update</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

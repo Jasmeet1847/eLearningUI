@@ -10,7 +10,6 @@ export class LoadingService {
   loading$ = this.loadingSubject.asObservable();
 
   loadingOn() {
-    debugger;
     this.loadingSubject.next(true);
   }
 

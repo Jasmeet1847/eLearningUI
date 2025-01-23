@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { TokenService } from 'src/app/core/services/token.service';
 
 @Component({
   selector: 'app-landing-page',
@@ -6,10 +7,14 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./landing-page.component.css']
 })
 export class LandingPageComponent implements OnInit {
+  userRole!:string;
   currentIndex:number=0;
-  learning:string='hi there!';
   showReviews: boolean = false;
   isActive:boolean=true;
+  constructor(private _token:TokenService)
+  {
+
+  }
   reviewsCarousel=[
     { img: 'assets/images/ScienceCourse.png', comment: 'The science classes have completely changed how I feel about the subject. The teacher makes even the hardest topics easy to understand!',name:'-Jai singh(class 12th student)'},
     { img: 'assets/images/PublicSpeaking.png', comment: 'My son has gained so much confidence since he started the public speaking course. He used to be very shy but now speaks up in class and even at home!' , name:'-Neelam Rohal(Ishaans mother)'},
@@ -18,7 +23,17 @@ export class LandingPageComponent implements OnInit {
     { img: 'assets/images/ScienceCourse.png', comment: 'The math lessons here are amazing! I’ve finally started getting good grades and even help my friends with homework now.', name:'-Kavya(class 10th student)'}
   ]
 
+   quotes = [
+    { text: "Investment in knowledge pays best interest", author: "Benjamin Franklin" },
+    { text: "The roots of education are bitter, but the fruit it bears is sweet.", author: "Aristotle" },
+    { text: "Beautiful thing about learning is that no one can take it away from you.", author: "Warren Buffett" },
+    { text: "Knowledge is the only treasure that grows as you share it with others.", author: "Unknown" }
+  ];
+
+  randomQuote = this.quotes[Math.floor(Math.random() * this.quotes.length)];
+
   ngOnInit() {
+    this.userRole = this._token.getUserRole() ?? 'Unknown Role';
   }
 
   goToReview(index:number)

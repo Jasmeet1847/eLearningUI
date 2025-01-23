@@ -52,3 +52,52 @@
     
 }
 
+/* Profile button styles */
+.profile-btn {
+    border-radius: 50%; /* Makes the button circular */
+    width: 40px; /* Adjust size as needed */
+    height: 40px; /* Adjust size as needed */
+    padding: 0; /* Remove inner padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Ensure the avatar fits within the circular button */
+    border: none; /* Remove default button border */
+    margin-right: 15px;
+  }
+  
+  /* Avatar image styles */
+  .profile-avatar {
+    width: 100%; /* Avatar covers the button area */
+    height: 100%;
+    border-radius: 50%; /* Makes the avatar image circular */
+    object-fit: cover; /* Ensures the image doesn't stretch */
+  }
+  
+  /* Optional: Dropdown arrow alignment */
+  .profile-btn::after {
+    display: none; /* Hide the default dropdown arrow for a clean look */
+  }
+  
+  .dropdown-menu {
+    position: absolute; /* Ensures the dropdown is positioned relative to its parent */
+    top: 100%; /* Aligns the dropdown below the button */
+    left: -130px; /* Adjusts the dropdown to the desired left alignment */
+    transform: translateX(0); /* Prevents unintended shifts */
+    z-index: 1050; /* Ensures the dropdown remains above other elements */
+    background-color: #2F4050;
+  }
+  .dropdown-item {
+    cursor: pointer; /* Makes the cursor appear as a pointer */
+    background-color: transparent; /* Removes background color */
+    color: inherit; /* Keeps the text color unchanged */
+    padding: 8px;
+}
+.custom-dropdown .dropdown-item:hover {
+  background-color: #FF7F50; /* Coral color for text on hover */
+}
+
+  
+  
+  
+

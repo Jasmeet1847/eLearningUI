@@ -1,13 +1,13 @@
-<div class="vertical-navbar" [ngClass]="{'hideMenubar':!isMenuBarOpen}"style="min-width: 200px; background-color: #2F4050; height: 100vh;left: 0;">
+<div class="vertical-navbar" [ngClass]="{'hideMenubar':!isMenuBarOpen}"style="min-width: 200px; background-color: #2F4050; height: 100vh;left: 0; top:55px">
     <button class="navbar-toggler text-white d-md-none" type="button" data-toggle="collapse" data-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
     </button>
-    <div class="collapse navbar-collapse d-md-block" id="navbarMenu">
+    <div *ngIf="userRole==='' || userRole===null || userRole==='Unknown Role'; else LoggedInUser" class="collapse navbar-collapse d-md-block" id="navbarMenu">
         <ul class="navbar-nav flex-column p-3">
-            <div class="flex-fill logo d-flex" style="max-width: 200px;">
+            <!-- <div class="flex-fill logo d-flex" style="max-width: 200px;">
                 <img class="img-fluid border-thick image-large" src="assets/images/PublicSpeaking.png" alt="Public-Speaking Course">
                 <span class="navbar-toggler-icon float-icons"><i (click)="toggleMenubar()" class="fas fa-arrows-alt-h" style="margin-left: 20px;"></i></span>
-            </div>
+            </div> -->
             <li class="nav-item">
                 <a class="nav-link text-white" (click)="toggleDropdown('courses')">Courses<i class="fas fa-angle-down float-icons"></i></a>
                 <ul class="dropdown-menu flex-column" [ngClass]="{'show': isCoursesOpen}">
@@ -40,6 +40,23 @@
                 </li>
         </ul>
     </div>
+    <ng-template #LoggedInUser class="collapse navbar-collapse d-md-block" id="navbarMenu">
+        <ul class="navbar-nav flex-column p-3">    
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-white" data-toggle="modal" data-target="#AddTeacherModal">Add Teacher</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-white" data-toggle="modal" data-target="#AddStudentModal">Add Student</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" [routerLink]="['/TeachersList']">Teachers List</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" [routerLink]="['/StudentList']">Students List</a>
+                </li>
+        </ul>
+
+    </ng-template>
 </div>
 <div class="hidden-vertical-navbar" *ngIf="closedNavbar" style="min-width: 40px; background-color: #2F4050; height: 100% !important; margin-top: 40px;">
     <span><i (click)="toggleMenubar()" class="fas fa-arrows-alt-h" style="color: white; margin-top: 50px;"></i></span>
