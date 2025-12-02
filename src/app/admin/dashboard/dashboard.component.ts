@@ -77,7 +77,7 @@ export class DashboardComponent implements OnInit {
 
       const teacherDetails:Teacher=this.AddTeacherForm.value;
       teacherFormData.append('fullName', teacherDetails.fullName);
-      teacherFormData.append('email', teacherDetails.fullName);
+      teacherFormData.append('email', teacherDetails.email);
       teacherFormData.append('password', teacherDetails.password);
       teacherFormData.append('contact', teacherDetails.contact);
       teacherFormData.append('selfDescription', teacherDetails.selfDescription);

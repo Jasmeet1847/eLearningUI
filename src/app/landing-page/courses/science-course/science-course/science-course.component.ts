@@ -71,7 +71,8 @@ export class ScienceCourseComponent implements OnInit {
         if (response && response.length > 0) {
           this.teacherDynamicList = response.map(teacher => ({
             ...teacher,
-            displayPicture: `${baseUrl}${teacher.displayPicture}`
+            displayPicture: `${baseUrl}${teacher.displayPicture}`,
+            introVideo:`${baseUrl}${teacher.introVideo}`
           }));
         } else {
           console.warn('No teachers found for the selected subject.');
@@ -107,5 +108,6 @@ export class ScienceCourseComponent implements OnInit {
 
   knowTeacher(teacher: Teacher): void {
     this.selectedTeacher = teacher;
+    console.log(teacher);
   }
 }

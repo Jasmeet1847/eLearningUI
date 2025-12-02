@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { LoadingService } from 'src/app/core/services/loading.service';
 import { TokenService } from 'src/app/core/services/token.service';
 
 @Component({
@@ -11,7 +12,7 @@ export class LandingPageComponent implements OnInit {
   currentIndex:number=0;
   showReviews: boolean = false;
   isActive:boolean=true;
-  constructor(private _token:TokenService)
+  constructor(private _token:TokenService,private _loader:LoadingService)
   {
 
   }
@@ -43,7 +44,6 @@ export class LandingPageComponent implements OnInit {
 
   toggleReviews() {
     this.showReviews = !this.showReviews;
-    console.log(this.showReviews,'he');
   }
 
 }

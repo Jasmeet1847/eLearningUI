@@ -46,3 +46,7 @@ export interface UpdatePassword
     newPassword: string,
     confirmPassword: string,
 }
+
+export interface UpdateProfilePicture{
+    profilePicture:string
+}

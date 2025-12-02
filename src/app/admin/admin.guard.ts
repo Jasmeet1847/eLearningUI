@@ -13,7 +13,12 @@ export const adminGuard: CanActivateFn = (route, state) => {
   if (userRole === 'Admin') {
     // If the user is an admin, allow access
     return true;
-  } else {
+  }
+  else if(userRole === 'Teacher')
+  {
+    return true;
+  }
+   else {
     // If the user is not an admin, redirect to the login page or another route
     router.navigate(['']);
     return false;

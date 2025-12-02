@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TokenService } from '../services/token.service'; // Adjust the path to TokenService
+import { TokenService } from '../services/token.service';
 
 @Injectable({
-  providedIn: 'root', // Ensures the interceptor is provided throughout the app
+  providedIn: 'root',
 })
 export class AuthInterceptor implements HttpInterceptor {
   constructor(private tokenService: TokenService) {} // Inject TokenService

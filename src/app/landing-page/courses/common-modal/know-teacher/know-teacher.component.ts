@@ -12,5 +12,15 @@ export class KnowTeacherComponent implements OnInit
   @Input() teacher: Teacher | null = null;
   ngOnInit(): void {
   }
+  toggleVideo(event: Event) {
+    // const video = event.target as HTMLVideoElement;
+    // if (video.paused) {
+    //     video.play();
+    // } else {
+    //     video.pause();
+    // }
+  }
+
+
 
 }

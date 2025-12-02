@@ -49,13 +49,13 @@
           </div>
           <div class="modal-body">
             <!-- Profile Modal Form -->
-            <form *ngIf="activeModal === 'UpdateProfile'" [formGroup]="modalsForm.get('profile')?.value">
-              <input type="file" formControlName="profilePicture" class="form-control"/>
+            <form *ngIf="activeModal === 'UpdateProfile'" [formGroup]="updateProfileForm">
+              <input type="file" formControlName="profilePicture" (change)="onImageLoad($event)" class="form-control"/>
             </form>
     
             <!-- Intro Video Modal Form -->
-            <form *ngIf="activeModal === 'UpdateIntroVideo'" [formGroup]="modalsForm.get('introVideo')?.value">
-              <input type="text" placeholder="Enter video link" formControlName="videoLink" class="form-control"/>
+            <form *ngIf="activeModal === 'UpdateIntroVideo'" [formGroup]="updateProfileVideoForm">
+              <input type="file" placeholder="Enter video link" formControlName="videoLink" (change)="onVideoLoad($event)" class="form-control"/>
             </form>
     
             <!-- Password Modal Form -->

@@ -77,5 +77,6 @@ export class PublicSpeakingComponent implements OnInit {
 
   knowTeacher(teacher: Teacher): void {
     this.selectedTeacher = teacher;
+    console.log(this.selectedTeacher,'wowzie');
   }
 }
